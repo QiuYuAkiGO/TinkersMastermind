@@ -30,6 +30,11 @@ public class ModLangGenEN extends LanguageProvider {
         add(ModEffects.FOOT_ODOR.get(),"Feet Odor");
         add("modifier.tinkersmastermind.shield_breaking","Shield breaker");
         add("modifier.tinkersmastermind.smash","Smashing");
+        add("modifier.tinkersmastermind.big_smashing","Big Smashing");
+        add("modifier.tinkersmastermind.big_smashing.flavor","Shattered harder");
+        add("modifier.tinkersmastermind.big_smashing.description","Projectiles break on hitting, applying the effect of the filled fluid in a much larger cloud.");
+        add("modifier.tinkersmastermind.big_smashing.format","%s (%s)");
+        add("modifier.tinkersmastermind.big_smashing.empty_to_swap","Cannot increase the capacity of big smashing unless empty");
         add("modifier.tinkersmastermind.stickin","Stick in");
         add("modifier.tinkersmastermind.insole.description","Remember to wash your feet.");
         add("fluid_type.tinkersmastermind.molten_zombie_iron", "Molten Zombie Iron");

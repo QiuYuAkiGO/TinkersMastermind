@@ -30,6 +30,7 @@ public class TinkersMastermind {
         ModModifiers.MODIFIERS.register(bus);
         ModEffects.EFFECTS.register(bus);
         ModRecipes.register(bus);
+        ModModifiers.initModules();
     }
 
     @SubscribeEvent

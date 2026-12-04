@@ -43,8 +43,8 @@ public class BlusterModifier extends Modifier implements ProjectileHitModifierHo
         // 接触到方块时产生范围为6.5格,不破坏方块的爆炸,,3级会额外附着火焰
         Level level = projectile.level();
         level.explode(
-                projectile.getVehicle(),
-                projectile.level().damageSources().explosion(projectile.getOwner(), null),
+                projectile,
+                null,
                 new ExplosionDamageCalculator(),
                 projectile.getX(), projectile.getY(), projectile.getZ(),
                 3,
@@ -63,8 +63,8 @@ public class BlusterModifier extends Modifier implements ProjectileHitModifierHo
         // 如果命中目标为存活玩家,则施加5秒2级的混乱效果
         Level level = projectile.level();
         level.explode(
-                projectile.getVehicle(),
-                projectile.level().damageSources().explosion(projectile.getOwner(), null),
+                projectile,
+                null,
                 new ExplosionDamageCalculator(),
                 projectile.getX(), projectile.getY(), projectile.getZ(),
                 3,
