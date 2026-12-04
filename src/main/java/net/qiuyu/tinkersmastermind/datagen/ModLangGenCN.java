@@ -61,6 +61,11 @@ public class ModLangGenCN extends LanguageProvider {
         add("modifier.tinkersmastermind.dumb.description", "没有任何效果，只会占用一个升级槽。");
         add("modifier.tinkersmastermind.shield_breaking","碎盾者");
         add("modifier.tinkersmastermind.smash","锤击");
+        add("modifier.tinkersmastermind.big_smashing","巨型粉碎");
+        add("modifier.tinkersmastermind.big_smashing.flavor","更大的粉碎.");
+        add("modifier.tinkersmastermind.big_smashing.description","箭矢命中时破碎，在更大的范围内释放所装载流体的效果.");
+        add("modifier.tinkersmastermind.big_smashing.format","%s (%s)");
+        add("modifier.tinkersmastermind.big_smashing.empty_to_swap","除非清空巨型粉碎的容量，否则无法提升容量");
         add("modifier.tinkersmastermind.stickin","见缝插针");
         add("modifier.tinkersmastermind.charge","储能");
         add("modifier.tinkersmastermind.poison_sparkle","毒性荆棘");

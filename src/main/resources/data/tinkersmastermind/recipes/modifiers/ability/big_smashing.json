@@ -1,0 +1,23 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "check_trait_level": true,
+  "inputs": [
+    {
+      "item": "minecraft:glass"
+    },
+    {
+      "item": "minecraft:dragon_breath"
+    },
+    {
+      "item": "minecraft:glass"
+    }
+  ],
+  "level": {
+    "max": 5
+  },
+  "result": "tinkersmastermind:big_smashing",
+  "tools": {
+    "tag": "tconstruct:modifiable/ammo"
+  }
+}

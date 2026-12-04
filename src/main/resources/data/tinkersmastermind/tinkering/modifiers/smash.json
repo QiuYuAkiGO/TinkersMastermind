@@ -1,0 +1,16 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:smash",
+      "force_multiplier": {
+        "flat": 1.0
+      },
+      "drawtime_multiplier": 3.75,
+      "damage_multiplier": 2.0,
+      "range": 5.0,
+      "angle": 60.0
+    }
+  ],
+  "tooltip_display": "always"
+}

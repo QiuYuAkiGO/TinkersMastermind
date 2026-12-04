@@ -124,13 +124,19 @@ public class ModularDisplayFrameRenderer implements BlockEntityRenderer<ModularD
 
     private void rotateToFace(PoseStack poseStack, Direction facing) {
         switch (facing) {
-            case NORTH -> poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-            case SOUTH -> {
+            case NORTH -> {
             }
-            case EAST -> poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
-            case WEST -> poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
-            case UP -> poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-            case DOWN -> poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+            case SOUTH -> poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            case EAST -> poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+            case WEST -> poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
+            case UP -> {
+                poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+                poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            }
+            case DOWN -> {
+                poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+                poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            }
         }
     }
 
