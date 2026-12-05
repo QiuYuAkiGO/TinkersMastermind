@@ -38,6 +38,13 @@ repositories {
             includeGroup "curse.maven"
         }
     }
+    maven { // playerAnimator
+        name 'KosmX Maven'
+        url 'https://maven.kosmx.dev/'
+        content {
+            includeGroup "dev.kosmx.player-anim"
+        }
+    }
 }
 
 base {
@@ -146,6 +153,12 @@ dependencies {
     modLocalRuntime "curse.maven:mmmmmmmmmmmm-225738:6237015"
     modImplementation "slimeknights.tconstruct:TConstruct:1.20.1-${tcon_version}"
     modImplementation "slimeknights.mantle:Mantle:1.20.1-${mantle_version}"
+    // playerAnimator 为可选依赖: 只参与编译, 不写入发布依赖; 运行时检测到它才启用派生技动作
+    modCompileOnly "dev.kosmx.player-anim:player-animation-lib-forge:${player_anim_version}"
+    // 开发环境默认带上 playerAnimator 便于调试动作; 加 -PnoPlayerAnim 启动即可测试未安装时的情况
+    if (!project.hasProperty('noPlayerAnim')) {
+        modLocalRuntime "dev.kosmx.player-anim:player-animation-lib-forge:${player_anim_version}"
+    }
 }
 
 // Uncomment the lines below if you wish to configure mixin. The mixin file should be named modid.mixins.json.

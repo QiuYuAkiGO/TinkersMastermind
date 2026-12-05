@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "flick",
+  "author": "Tinkers' Mastermind",
+  "description": "挑: 第 0 tick 武器在身前低处斜向前下, 2 tick 从下往上挑到比肩膀稍高 (手臂抬到水平以上约 25 度), 刀尖领先, 上身从前压变为稍微后仰. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 4,
+    "stopTick": 11,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -30, "yaw": 12, "roll": 0}, "rightItem": {"pitch": -55, "yaw": 0, "roll": 0}, "torso": {"bend": 10}},
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -115, "yaw": -4, "roll": 0}, "rightItem": {"pitch": -35, "yaw": 0, "roll": 0}, "torso": {"bend": -6}},
+      {"tick": 4, "easing": "LINEAR", "rightArm": {"pitch": -117, "yaw": -4, "roll": 0}, "rightItem": {"pitch": -35, "yaw": 0, "roll": 0}, "torso": {"bend": -6}}
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "name": "chop_strike",
+  "author": "Tinkers' Mastermind",
+  "description": "劈 (暴击是劈的武器通用, 包括跳斩): 举着武器时攻击, 从头顶加速向前劈下, 上身前压, 停顿后恢复. 起始姿势介于下落举刀和跳斩起跳之间, 两者都能平滑衔接. 只动持武器的手",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 8,
+    "stopTick": 15,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "torso": {"bend": -8}, "leftLeg": {"pitch": -22}, "rightLeg": {"pitch": 12}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "torso": {"bend": 25}},
+      {"tick": 3, "easing": "EASEOUTQUAD", "leftLeg": {"pitch": -20}, "rightLeg": {"pitch": 10}},
+      {"tick": 8, "easing": "LINEAR", "rightArm": {"pitch": -28}, "torso": {"bend": 22}, "leftLeg": {"pitch": -20}, "rightLeg": {"pitch": 10}}
+    ]
+  }
+}

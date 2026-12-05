@@ -10,10 +10,12 @@ import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.qiuyu.tinkersmastermind.TinkersMastermind;
+import net.qiuyu.tinkersmastermind.compat.SkillAnimations;
 import slimeknights.mantle.data.loadable.primitive.FloatLoadable;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
 import slimeknights.mantle.data.predicate.IJsonPredicate;
@@ -94,6 +96,15 @@ public record SmashModule(LevelingValue forceMultiplier, float drawtimeMultiplie
     return damage;
   }
 
+  /**
+   * 用三叉戟的单手举起姿势代替弹弓默认的拉弓姿势: 拉弓是双手姿势, 会把副手也拽成瞄准状态,
+   * 换成单手姿势后副手保持原版持握 (盾牌等). 第一人称由 SkillFirstPersonRenderer 另行渲染.
+   */
+  @Override
+  public UseAnim getUseAction(IToolStackView tool, ModifierEntry modifier) {
+    return ModifierUtil.blockWhileCharging(tool, UseAnim.SPEAR);
+  }
+
   @Override
   public InteractionResult onToolUse(IToolStackView tool, ModifierEntry modifier, Player player, InteractionHand hand, InteractionSource source) {
     // override to add in attack speed consideration
@@ -119,6 +130,8 @@ public record SmashModule(LevelingValue forceMultiplier, float drawtimeMultiplie
     }
     float force = getForce(tool, modifier, player, chargeTime);
     if (force > MIN_FORCE) {
+      // 蓄力足够就播放砸下动作, 即使没有砸到目标 (需要客户端装有 playerAnimator)
+      SkillAnimations.play(player, SkillAnimations.SMASH_SLAM);
       List<LivingEntity> targets = findTargets(player);
       if (!targets.isEmpty()) {
         // 力度换算为攻击冷却: 刚过门槛时为1倍伤害, 力度达到1时为满倍率伤害

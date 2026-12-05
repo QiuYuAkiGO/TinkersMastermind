@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "slash_steep",
+  "author": "Tinkers' Mastermind",
+  "description": "单侧砍 (只有一种侧砍的武器的轻推): 接近劈, 从右上方头顶起手, 稍微斜着砍到身前左下, 第 3 tick 砍到底. rightItem roll 让武器材质面落在挥动平面上, 刀身略微拖在手后面 (和原版挥手一致), pitch 让手腕带一点角度但仍握在手心. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 6,
+    "stopTick": 12,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -152, "yaw": 16, "roll": 0}, "rightItem": {"pitch": 0, "yaw": 0, "roll": -10}, "body": {"yaw": -6}, "torso": {"bend": -5}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -40, "yaw": -10, "roll": 0}, "rightItem": {"pitch": -20, "yaw": 0, "roll": -11}, "body": {"yaw": 7}, "torso": {"bend": 16}},
+      {"tick": 6, "easing": "LINEAR", "rightArm": {"pitch": -38, "yaw": -11, "roll": 0}, "rightItem": {"pitch": -20, "yaw": 0, "roll": -11}, "body": {"yaw": 7}, "torso": {"bend": 15}}
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "name": "leap_slash_raise",
+  "author": "Tinkers' Mastermind",
+  "description": "跳斩起跳: 持刀手把劈刀举过头顶, 上身稍后仰, 前腿屈膝抬起, 保持到落地. 只动持刀手, 另一只手保持原版姿势",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 10,
+    "stopTick": 11,
+    "isLoop": true,
+    "returnTick": 4,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 4, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -165, "yaw": 0, "roll": 10}, "torso": {"bend": -10}, "leftLeg": {"pitch": -30}, "rightLeg": {"pitch": 15}},
+      {"tick": 10, "easing": "LINEAR", "rightArm": {"pitch": -165}, "torso": {"bend": -10}, "leftLeg": {"pitch": -30}, "rightLeg": {"pitch": 15}}
+    ]
+  }
+}

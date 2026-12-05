@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "smash_charge",
+  "author": "Tinkers' Mastermind",
+  "description": "锤击蓄力: 持锤手把锤子举过头顶稍向后, 上身后仰, 之后循环轻微蓄劲. 只动持锤手, 另一只手保持原版姿势 (持盾等)",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 10,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 10, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -165, "yaw": 0, "roll": 8}, "torso": {"bend": -15}},
+      {"tick": 20, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -172}, "torso": {"bend": -19}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -165}, "torso": {"bend": -15}}
+    ]
+  }
+}

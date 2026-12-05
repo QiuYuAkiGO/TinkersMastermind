@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "name": "chop_quick_strike_flourish",
+  "author": "Tinkers' Mastermind",
+  "description": "劈 + 剑花 (没举武器时): 和 chop_quick_strike 一样快速抬手劈出, 劈完手臂稍微抬起, 武器在手里绕握把顺着劈的方向前后转一圈 (约半秒) 回到原位. 转一圈由代码完成 (PlayerAnimatorCompat.SPINS)",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 16,
+    "stopTick": 22,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "torso": {"bend": -5}},
+      {"tick": 5, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "torso": {"bend": 18}},
+      {"tick": 7, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -40}, "torso": {"bend": 14}},
+      {"tick": 16, "easing": "LINEAR", "rightArm": {"pitch": -40}, "torso": {"bend": 12}}
+    ]
+  }
+}

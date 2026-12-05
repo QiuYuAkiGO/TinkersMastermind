@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "chop_quick_strike",
+  "author": "Tinkers' Mastermind",
+  "description": "劈 (暴击是劈的武器通用): 没有举起武器时 (如平地跳劈) 暴击, 快速把武器抬过头顶再向前劈下, 停顿后恢复. 只动持武器的手和上身, 腿和另一只手保持原版姿势",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 9,
+    "stopTick": 16,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "torso": {"bend": -5}},
+      {"tick": 5, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "torso": {"bend": 18}},
+      {"tick": 9, "easing": "LINEAR", "rightArm": {"pitch": -28}, "torso": {"bend": 16}}
+    ]
+  }
+}

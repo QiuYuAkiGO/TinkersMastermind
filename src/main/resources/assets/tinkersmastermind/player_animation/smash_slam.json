@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "name": "smash_slam",
+  "author": "Tinkers' Mastermind",
+  "description": "锤击释放: 持锤手从头顶加速向前砸下, 上身前弯, 左脚前跨, 停顿后恢复. 只动持锤手, 另一只手保持原版姿势 (持盾等)",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 9,
+    "stopTick": 17,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -170, "yaw": 0, "roll": 8}, "torso": {"bend": -17}, "rightLeg": {"pitch": 0}, "leftLeg": {"pitch": 0}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -35, "roll": 0}, "torso": {"bend": 35}},
+      {"tick": 3, "easing": "EASEOUTQUAD", "rightLeg": {"pitch": 18}, "leftLeg": {"pitch": -25}},
+      {"tick": 9, "easing": "LINEAR", "rightArm": {"pitch": -38}, "torso": {"bend": 32}, "rightLeg": {"pitch": 18}, "leftLeg": {"pitch": -25}}
+    ]
+  }
+}

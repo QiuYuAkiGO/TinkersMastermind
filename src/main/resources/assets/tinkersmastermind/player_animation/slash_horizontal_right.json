@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "slash_horizontal_right",
+  "author": "Tinkers' Mastermind",
+  "description": "右侧横砍 (重推的侧砍): 第 0 tick 手臂平伸在右侧, 然后加速水平扫到身前左侧, 第 3 tick 扫到底, 身体随之向左扭, 肩膀前送避免手臂穿进胸口. rightItem roll 让武器材质面落在挥动平面上, 刀身略微拖在手后面 (和原版挥手一致), pitch 让手腕带一点角度但仍握在手心. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 6,
+    "stopTick": 12,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -86, "yaw": 68, "roll": 0, "z": 0}, "rightItem": {"pitch": 0, "yaw": 0, "roll": -88}, "body": {"yaw": -16}, "torso": {"bend": 0}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -84, "yaw": -48, "roll": 0, "z": -2}, "rightItem": {"pitch": -30, "yaw": 0, "roll": -87}, "body": {"yaw": 20}, "torso": {"bend": 6}},
+      {"tick": 6, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": -52, "roll": 0, "z": -2}, "rightItem": {"pitch": -30, "yaw": 0, "roll": -87}, "body": {"yaw": 21}, "torso": {"bend": 6}}
+    ]
+  }
+}
