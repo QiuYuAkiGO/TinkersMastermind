@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "name": "chop_fall_raise",
+  "author": "Tinkers' Mastermind",
+  "description": "劈 (暴击是劈的武器通用): 从离地 2 格以上的高处下落时逐渐把武器举过头顶 (比跳斩起跳举得低), 保持到落地; 幅度随离地高度按比例缩放, 由代码完成. 只动持武器的手, 另一只手保持原版姿势",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 12,
+    "stopTick": 13,
+    "isLoop": true,
+    "returnTick": 7,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 7, "easing": "EASEOUTSINE", "rightArm": {"pitch": -130, "yaw": 0, "roll": 8}, "torso": {"bend": -6}, "leftLeg": {"pitch": -15}, "rightLeg": {"pitch": 10}},
+      {"tick": 12, "easing": "LINEAR", "rightArm": {"pitch": -130}, "torso": {"bend": -6}, "leftLeg": {"pitch": -15}, "rightLeg": {"pitch": 10}}
+    ]
+  }
+}

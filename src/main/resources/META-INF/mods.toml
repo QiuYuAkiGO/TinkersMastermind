@@ -38,6 +38,14 @@ versionRange = "[3.11.2.208,)"
 ordering = "NONE"
 side = "BOTH"
 
+# 可选: 安装后启用派生技和武器攻击的动作 (第三人称和第一人称)
+[[dependencies.tinkersmastermind]]
+modId="playeranimator"
+mandatory=false
+versionRange="[1.0.2-rc1+1.20,)"
+ordering="NONE"
+side="CLIENT"
+
 [[dependencies.tinkersmastermind]]
 modId="jei"
 mandatory=false

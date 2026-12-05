@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "slash_diagonal_left",
+  "author": "Tinkers' Mastermind",
+  "description": "左侧斜砍 (左右侧砍): 第 0 tick 手臂越过身前在左上方起手, 然后加速斜着砍到右下方, 第 3 tick 砍到底, 身体随之向右扭. rightItem roll 让武器材质面落在挥动平面上, 刀身略微拖在手后面 (和原版挥手一致), pitch 让手腕带一点角度但仍握在手心. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 6,
+    "stopTick": 12,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -140, "yaw": -42, "roll": 0, "z": -1}, "rightItem": {"pitch": 0, "yaw": 0, "roll": 39}, "body": {"yaw": 12}, "torso": {"bend": -4}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -60, "yaw": 34, "roll": 0, "z": 0}, "rightItem": {"pitch": -25, "yaw": 0, "roll": 44}, "body": {"yaw": -12}, "torso": {"bend": 10}},
+      {"tick": 6, "easing": "LINEAR", "rightArm": {"pitch": -56, "yaw": 37, "roll": 0, "z": 0}, "rightItem": {"pitch": -25, "yaw": 0, "roll": 44}, "body": {"yaw": -13}, "torso": {"bend": 10}}
+    ]
+  }
+}

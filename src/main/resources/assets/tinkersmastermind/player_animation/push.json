@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "push",
+  "author": "Tinkers' Mastermind",
+  "description": "推: 武器竖在身前稍微前倾, 1 tick 把手臂向前推出, 肩膀前送, 上身前压. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 4,
+    "stopTick": 10,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -55, "yaw": 5, "roll": 0, "z": 1}, "rightItem": {"pitch": -30}, "torso": {"bend": 0}},
+      {"tick": 1, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -82, "yaw": 0, "roll": 0, "z": -2}, "rightItem": {"pitch": -30}, "torso": {"bend": 14}},
+      {"tick": 4, "easing": "LINEAR", "rightArm": {"pitch": -80, "z": -2}, "rightItem": {"pitch": -30}, "torso": {"bend": 13}}
+    ]
+  }
+}
