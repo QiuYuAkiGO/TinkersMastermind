@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "cleaver_raise",
+  "author": "Tinkers' Mastermind",
+  "description": "劈刀双手举刀蓄力 (副手空着时): 右手握在护手下面 (rightItem 的 x/y/z 把刀沿柄往下挪一点), 左手握柄尾, 两手在脸前偏右、略高于眼睛, 刀身竖起稍向后倒 (仰 75°), 刀面朝左右, 上身稍后仰, 之后循环轻微蓄劲 (只动上身, 两只手跟着上身走, 不会松开). 位置按劈刀的大号模型算的, 换别的武器要重算. 松开接 cleaver_chop",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 8,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 8, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -120, "yaw": -10, "roll": 5, "z": 0}, "rightItem": {"pitch": -12.1, "yaw": -6.7, "roll": -2.4, "x": -0.08, "y": -0.89, "z": 0.36}, "leftArm": {"pitch": -90, "yaw": 56, "roll": -2, "z": 0}, "body": {"yaw": 0, "bend": -8}},
+      {"tick": 19, "easing": "EASEINOUTSINE", "body": {"bend": -11}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "body": {"bend": -8}}
+    ]
+  }
+}

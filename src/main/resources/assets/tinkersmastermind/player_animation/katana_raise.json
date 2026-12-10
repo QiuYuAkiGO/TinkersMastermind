@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "katana_raise",
+  "author": "Tinkers' Mastermind",
+  "description": "武士刀双手向上举刀蓄力 (纵剑气, 副手空着时): 右臂几乎举直 (仰 155°), 右手握在护手下面 (rightItem 沿用劈刀举刀的转角和位移, 武士刀和劈刀的大号模型柄的位置只差约 1px), 左手握在右手下面约 5px, 两手在头顶右前方, 刀身越过右肩往后上方倒 (仰约 48°, 向后约 40°, 稍向右偏开头), 上身稍后仰, 之后循环轻微蓄劲 (只动上身). 左手离柄约 0.8px (按 grip_ik 的正向算的). 松开接 katana_chop",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 8,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 8, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -155, "yaw": -15, "roll": 5, "z": 0}, "rightItem": {"pitch": -12.1, "yaw": -6.7, "roll": -2.4, "x": -0.08, "y": -0.89, "z": 0.36}, "leftArm": {"pitch": -103, "yaw": 64, "roll": 0, "z": 0}, "body": {"yaw": 0, "bend": -6}},
+      {"tick": 19, "easing": "EASEINOUTSINE", "body": {"bend": -9}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "body": {"bend": -6}}
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "dual_thrust",
+  "author": "Tinkers' Mastermind",
+  "description": "双持一起刺 (双持匕首副手招第一段): 两只手各握一把匕首, 刀身顺着手臂朝前 (同 thrust 的 rightItem / leftItem), 第 0 tick 两手收在身侧, 第 1 tick 一起向正前方刺出、稍微往中间并拢, 两肩前送, 上身前压. 左右对称, 身体不扭",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 4,
+    "stopTick": 10,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -62, "yaw": 18, "roll": 0, "z": 1.5}, "leftArm": {"pitch": -62, "yaw": -18, "roll": 0, "z": 1.5}, "rightItem": {"pitch": -80, "yaw": 0, "roll": 0, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 0, "y": -2.25}, "body": {"yaw": 0, "bend": 0}},
+      {"tick": 1, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -90, "yaw": -6, "roll": 0, "z": -2}, "leftArm": {"pitch": -90, "yaw": 6, "roll": 0, "z": -2}, "rightItem": {"pitch": -80, "yaw": 0, "roll": 0, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 0, "y": -2.25}, "body": {"yaw": 0, "bend": 10}},
+      {"tick": 4, "easing": "LINEAR", "rightArm": {"pitch": -88, "yaw": -6, "roll": 0, "z": -2}, "leftArm": {"pitch": -88, "yaw": 6, "roll": 0, "z": -2}, "rightItem": {"pitch": -80, "yaw": 0, "roll": 0, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 0, "y": -2.25}, "body": {"yaw": 0, "bend": 9}}
+    ]
+  }
+}

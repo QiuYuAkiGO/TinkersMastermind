@@ -1,0 +1,7 @@
+{
+  "moves": {
+    "light": [ {"animation": "tinkersmastermind:slash_diagonal_right"}, {"animation": "tinkersmastermind:slash_horizontal_right"}, {"animation": "tinkersmastermind:slash_diagonal_left"}, {"animation": "tinkersmastermind:slash_horizontal_right"} ],
+    "jump": [ {"animation": "tinkersmastermind:chop_quick_strike_flourish", "raised_animation": "tinkersmastermind:chop_strike_flourish"} ],
+    "offhand": [ {"animation": "tinkersmastermind:slash_steep"} ]
+  }
+}

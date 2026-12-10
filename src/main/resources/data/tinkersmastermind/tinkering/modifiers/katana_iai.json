@@ -1,0 +1,31 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:charge_attack",
+      "input": "right",
+      "full_ticks": 30,
+      "require_full": true,
+      "animation": "tinkersmastermind:iai_charge",
+      "release_animation": "tinkersmastermind:iai_slash",
+      "min_damage": 2.0,
+      "max_damage": 2.0,
+      "area": {
+        "reach": 5.0,
+        "side": 2.0,
+        "blade_trail": true
+      },
+      "sneak_release": {
+        "release_animation": "tinkersmastermind:iai_dash_slash",
+        "area": {
+          "reach": 5.0,
+          "side": 2.0,
+          "angle": 240,
+          "dash": 3.0,
+          "blade_trail": true
+        }
+      },
+      "shield_cooldown": 200
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "sword_stance",
+  "author": "Tinkers' Mastermind",
+  "description": "剑的架势 (不持盾时按住右键): 持剑手压在身前右下, 剑尖斜向前上方指着对手 (仰角约 15 度, 稍向中线), 上身微微前倾, 之后循环轻微起伏. 架势中长按左键接 pommel_charge (它第 0 tick 的姿势和这里的定格一样). 只动持剑手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 6,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 6, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -40, "yaw": -15, "roll": 0}, "rightItem": {"pitch": -20, "yaw": 0, "roll": 0, "x": 0, "y": 0, "z": 0}, "body": {"bend": 5}},
+      {"tick": 18, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -43}, "body": {"bend": 6}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -40}, "body": {"bend": 5}}
+    ]
+  }
+}

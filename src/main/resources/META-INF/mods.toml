@@ -4,7 +4,7 @@ issueTrackerURL="https://github.com/QiuYu-SHZU/TinkersMastermind/issues"
 license = "MIT"
 [[mods]]
 modId = "tinkersmastermind"
-version = "${file.jarVersion}"
+version = "${mod_version}"
 displayName = "Tinkers' Mastermind"
 logoFile = "logo.png"
 authors = "QiuYuAkiGO"
@@ -27,15 +27,24 @@ side="BOTH"
 [[dependencies.tinkersmastermind]]
 modId="mantle"
 mandatory=true
-versionRange="[1.11.110,)"
+versionRange="[1.11.113,)"
 ordering="NONE"
 side="BOTH"
 
+# AFTER: 本模组覆盖了匠魂的几个工具定义 (加上蓄力攻击的自带词条), 数据要排在匠魂后面才能生效
 [[dependencies.tinkersmastermind]]
 modId = "tconstruct"
 mandatory = true
-versionRange = "[3.11.2.208,)"
-ordering = "NONE"
+versionRange = "[3.12.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# 可选: 武士刀. 本模组覆盖了它的工具定义 (加上居合), 装了时要排在它后面
+[[dependencies.tinkersmastermind]]
+modId = "tinkers_katanas"
+mandatory = false
+versionRange = "[1.3.8,)"
+ordering = "AFTER"
 side = "BOTH"
 
 # 可选: 安装后启用派生技和武器攻击的动作 (第三人称和第一人称)

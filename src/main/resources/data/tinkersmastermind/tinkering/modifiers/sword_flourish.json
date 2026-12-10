@@ -1,0 +1,23 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:combo_branch",
+      "after": "jump",
+      "input": "light",
+      "offhand_as_light": true,
+      "move": {
+        "animation": "tinkersmastermind:chop_quick_strike_flourish",
+        "raised_animation": "tinkersmastermind:chop_strike_flourish",
+        "damage": 1.0,
+        "cooldown_reduction": 0.2
+      },
+      "area": {
+        "reach": 2.5,
+        "around": true
+      },
+      "area_damage": 0.5,
+      "area_delay": 9
+    }
+  ]
+}

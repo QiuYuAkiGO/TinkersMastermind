@@ -31,4 +31,6 @@ public class ModEffects {
     {
         return new CoralEffect(MobEffectCategory.BENEFICIAL, 0xFFB6C1, false);
     });
+    /** 踉跄: 不能用物品和武器的特殊技, 见 combat.Stagger */
+    public static RegistryObject<MobEffect> STAGGER = EFFECTS.register("stagger", StaggerEffect::new);
 }

@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "name": "dual_spin",
+  "author": "Tinkers' Mastermind",
+  "description": "双持转一圈 (双持匕首副手招第二段): 第 0 tick 两手在身前交叉、身体右扭蓄力, 第 2 tick 两手向两侧甩开平伸 (刀身顺着手臂朝外, rightItem / leftItem 的 roll 绕手臂转 88 度让刀身平放、和地面平行, 同横砍), 然后整个人向左转一圈 (第 2 到 10 tick, 两头慢中间快, 由代码完成, 见 PlayerAnimatorCompat.SPINS), 转完两手稍微收回身前两侧, 停顿后恢复. 第一人称镜头不转, 只显示交叉后甩开的这一下. 左右对称",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 12,
+    "stopTick": 18,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -80, "yaw": -35, "roll": 0, "z": -1}, "leftArm": {"pitch": -80, "yaw": 35, "roll": 0, "z": -1}, "rightItem": {"pitch": -80, "yaw": 0, "roll": -88, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 88, "y": -2.25}, "body": {"yaw": -25, "bend": 4}},
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -86, "yaw": 78, "roll": 0, "z": 0}, "leftArm": {"pitch": -86, "yaw": -78, "roll": 0, "z": 0}, "rightItem": {"pitch": -80, "yaw": 0, "roll": -88, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 88, "y": -2.25}, "body": {"yaw": -15, "bend": 4}},
+      {"tick": 9, "easing": "LINEAR", "rightArm": {"pitch": -86, "yaw": 78, "roll": 0, "z": 0}, "leftArm": {"pitch": -86, "yaw": -78, "roll": 0, "z": 0}, "rightItem": {"pitch": -80, "yaw": 0, "roll": -88, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 88, "y": -2.25}, "body": {"yaw": 0, "bend": 6}},
+      {"tick": 11, "easing": "EASEINQUAD", "rightArm": {"pitch": -84, "yaw": 45, "roll": 0, "z": -1}, "leftArm": {"pitch": -84, "yaw": -45, "roll": 0, "z": -1}, "rightItem": {"pitch": -80, "yaw": 0, "roll": -88, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 88, "y": -2.25}, "body": {"yaw": 0, "bend": 6}},
+      {"tick": 12, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": 44, "roll": 0, "z": -1}, "leftArm": {"pitch": -84, "yaw": -44, "roll": 0, "z": -1}, "rightItem": {"pitch": -80, "yaw": 0, "roll": -88, "y": -2.25}, "leftItem": {"pitch": -80, "yaw": 0, "roll": 88, "y": -2.25}, "body": {"yaw": 0, "bend": 6}}
+    ]
+  }
+}

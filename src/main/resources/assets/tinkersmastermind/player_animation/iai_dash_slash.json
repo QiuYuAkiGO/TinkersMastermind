@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "name": "iai_dash_slash",
+  "author": "Tinkers' Mastermind",
+  "description": "居合突进斩 (武士刀潜行松开右键, 接 iai_charge): 第 0~4 tick 是冲刺 (代码往前冲 3 格), 保持按刀的姿势, 上身压得更低、两腿前后跨开, 刀在第 3 tick 开始出鞘; 第 4 tick 刀尖在左后方 (约 +120°), 然后加速水平扫到右后方, 第 7 tick 扫到底 (约 −120°, 一共 240°, 比 iai_slash 的 180° 宽), 身体随之从向左扭转到向右扭, 左手向后拉鞘. 剑风和刀光由服务端在冲完时 (第 5 tick) 画, 4 tick 扫完",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 10,
+    "stopTick": 16,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -50, "yaw": -50, "roll": 0, "z": -2}, "rightItem": {"pitch": -32, "yaw": 44, "roll": 89}, "leftArm": {"pitch": -40, "yaw": 0, "roll": 16}, "body": {"yaw": 25, "bend": 22}, "rightLeg": {"pitch": -35}, "leftLeg": {"pitch": 25}},
+      {"tick": 3, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -68, "yaw": -55, "roll": 0, "z": -2}, "rightItem": {"pitch": -12, "yaw": 32, "roll": 89}, "leftArm": {"pitch": 15, "yaw": 0, "roll": -8}, "body": {"yaw": 34, "bend": 14}, "rightLeg": {"pitch": -35}, "leftLeg": {"pitch": 25}},
+      {"tick": 4, "easing": "LINEAR", "rightArm": {"pitch": -72, "yaw": -60, "roll": 0, "z": -2}, "rightItem": {"pitch": -10, "yaw": 30, "roll": 89}, "leftArm": {"pitch": 20, "yaw": 0, "roll": -10}, "body": {"yaw": 38, "bend": 10}, "rightLeg": {"pitch": -30}, "leftLeg": {"pitch": 22}},
+      {"tick": 7, "easing": "EASEINQUAD", "rightArm": {"pitch": -84, "yaw": 80, "roll": 0, "z": 0}, "rightItem": {"pitch": -30, "yaw": 0, "roll": 88}, "leftArm": {"pitch": 30, "yaw": 0, "roll": -14}, "body": {"yaw": -38, "bend": 4}, "rightLeg": {"pitch": -20}, "leftLeg": {"pitch": 15}},
+      {"tick": 10, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": 82, "roll": 0, "z": 0}, "rightItem": {"pitch": -30, "yaw": 0, "roll": 88}, "leftArm": {"pitch": 30, "yaw": 0, "roll": -14}, "body": {"yaw": -39, "bend": 4}, "rightLeg": {"pitch": -20}, "leftLeg": {"pitch": 15}}
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "moves": {
+    "light": [ {"animation": "tinkersmastermind:thrust"}, {"animation": "tinkersmastermind:thrust"} ],
+    "sprint": [ {"animation": "tinkersmastermind:thrust"}, {"animation": "tinkersmastermind:thrust"} ],
+    "jump": [ {"animation": "tinkersmastermind:chop_quick_strike", "raised_animation": "tinkersmastermind:chop_strike"} ],
+    "offhand": [ {"animation": "tinkersmastermind:slash_diagonal_right"} ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "guard_push",
+  "author": "Tinkers' Mastermind",
+  "description": "格挡推 (劈刀、武士刀 W+左键第一下, 第二下是 guard_push_backhand): 和推一样 1 tick 把手臂向前推出、肩膀前送、上身前压, 但刀横过来斜挡在身前 (rightItem roll 65: 刀柄在右手, 刀头斜向左上, 护住胸前, 和左侧横砍的平放 88 同方向; 竖刀为 0), 像用刀身把对方顶开. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 4,
+    "stopTick": 10,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -60, "yaw": 0, "roll": 0, "z": 1}, "rightItem": {"pitch": -10, "yaw": 0, "roll": 65}, "body": {"bend": 0}},
+      {"tick": 1, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -82, "yaw": -5, "roll": 0, "z": -2}, "rightItem": {"pitch": -10, "yaw": 0, "roll": 65}, "body": {"bend": 14}},
+      {"tick": 4, "easing": "LINEAR", "rightArm": {"pitch": -80, "yaw": -5, "z": -2}, "rightItem": {"pitch": -10, "yaw": 0, "roll": 65}, "body": {"bend": 13}}
+    ]
+  }
+}

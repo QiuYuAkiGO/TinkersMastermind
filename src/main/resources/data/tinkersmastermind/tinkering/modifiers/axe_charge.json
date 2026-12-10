@@ -1,0 +1,20 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:charge_attack",
+      "input": "left",
+      "sneaking": true,
+      "offhand_shield": true,
+      "full_attacks": 1.35,
+      "peak_ticks": 4,
+      "decay_ticks": 20,
+      "decay_floor": 0.7,
+      "animation": "tinkersmastermind:smash_charge",
+      "release_animation": "tinkersmastermind:chop_strike",
+      "min_damage": 1.0,
+      "max_damage": 1.75,
+      "shield_cooldown": 200
+    }
+  ]
+}

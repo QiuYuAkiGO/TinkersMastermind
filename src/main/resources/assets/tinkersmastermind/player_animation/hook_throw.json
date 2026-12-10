@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "name": "hook_throw",
+  "author": "Tinkers' Mastermind",
+  "description": "甩镰回拉 (短刃镰 / 镰刀蓄满松开): 第 0 tick 和 hook_raise 的定格一样 (举过头顶、刀刃在脑后), 2 tick 把镰刀往正前方甩出, 手臂伸到水平、刀刃甩到手臂前方, 肩膀前送、上身前压; 停一下后第 3~8 tick 往回拉, 手臂收到身前下方、肩膀后撤, 刀刃翻回来朝向自己 (钩住往回拽), 上身稍后仰. 只动持镰手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 10,
+    "stopTick": 16,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -160, "yaw": 12, "roll": 6, "z": 1}, "rightItem": {"pitch": 10, "yaw": 0, "roll": 0}, "body": {"yaw": -12, "bend": -12}},
+      {"tick": 2, "easing": "EASEINQUAD", "rightArm": {"pitch": -95, "yaw": -2, "roll": 0, "z": -2}, "rightItem": {"pitch": -70, "yaw": 0, "roll": 0}, "body": {"yaw": 8, "bend": 14}},
+      {"tick": 3, "easing": "LINEAR", "rightArm": {"pitch": -93, "yaw": -2, "roll": 0, "z": -2}, "rightItem": {"pitch": -72, "yaw": 0, "roll": 0}, "body": {"yaw": 8, "bend": 13}},
+      {"tick": 8, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -50, "yaw": 18, "roll": 0, "z": 2}, "rightItem": {"pitch": 35, "yaw": 0, "roll": 0}, "body": {"yaw": -6, "bend": -6}},
+      {"tick": 10, "easing": "LINEAR", "rightArm": {"pitch": -48, "yaw": 18, "roll": 0, "z": 2}, "rightItem": {"pitch": 35, "yaw": 0, "roll": 0}, "body": {"yaw": -6, "bend": -5}}
+    ]
+  }
+}

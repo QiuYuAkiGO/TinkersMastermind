@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "tconstruct:broad_axe",
+    {
+      "id": "tinkers_things:halberd",
+      "required": false
+    }
+  ]
+}

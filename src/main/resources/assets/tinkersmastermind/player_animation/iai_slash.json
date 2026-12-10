@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "iai_slash",
+  "author": "Tinkers' Mastermind",
+  "description": "居合拔刀斩 (接 iai_charge): 第 0 tick 刀刚出鞘, 刀尖还斜在左后方, 左手向后拉鞘 (左臂向后、向外摆开, 给刀让路), 然后加速水平扫到右侧, 第 3 tick 扫到底, 身体随之向右扭, 左手留在后面. 后半段和 slash_horizontal_left 相同 (那个手斧也在用, 不改)",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 6,
+    "stopTick": 12,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -70, "yaw": -40, "roll": 0, "z": -2}, "rightItem": {"pitch": -10, "yaw": 30, "roll": 89}, "leftArm": {"pitch": 20, "yaw": 0, "roll": -10}, "body": {"yaw": 20, "bend": 6}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -84, "yaw": 64, "roll": 0, "z": 0}, "rightItem": {"pitch": -30, "yaw": 0, "roll": 88}, "leftArm": {"pitch": 30, "yaw": 0, "roll": -14}, "body": {"yaw": -20, "bend": 4}},
+      {"tick": 6, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": 68, "roll": 0, "z": 0}, "rightItem": {"pitch": -30, "yaw": 0, "roll": 88}, "leftArm": {"pitch": 30, "yaw": 0, "roll": -14}, "body": {"yaw": -21, "bend": 4}}
+    ]
+  }
+}

@@ -12,6 +12,8 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.network.NetworkEvent;
 import net.qiuyu.tinkersmastermind.TinkersMastermind;
+import net.qiuyu.tinkersmastermind.combat.ChargeAttackModule;
+import net.qiuyu.tinkersmastermind.combat.StanceModule;
 import net.qiuyu.tinkersmastermind.register.ModNetwork;
 import slimeknights.mantle.network.packet.IThreadsafePacket;
 import slimeknights.tconstruct.common.TinkerTags;
@@ -24,7 +26,7 @@ import javax.annotation.Nullable;
 import java.util.Map;
 
 /**
- * 派生技第三人称动作的统一入口. 武器普通攻击的动作见 {@link WeaponAttacks}.
+ * 派生技第三人称动作的统一入口. 武器普通攻击的招式见 {@link net.qiuyu.tinkersmastermind.combat.WeaponMoves}.
  * <p>
  * 本类不引用 playerAnimator 的任何类, 服务端以及没装 playerAnimator 的客户端都能安全加载.
  * 真正播放动作的是 {@link PlayerAnimatorCompat}, 只有检测到 playerAnimator 时才会加载它.
@@ -97,9 +99,17 @@ public final class SkillAnimations {
         return (entity.getMainArm() == HumanoidArm.LEFT) == (hand == InteractionHand.MAIN_HAND);
     }
 
-    /** 实体正在使用的派生技对应的循环动作, 不在使用或没有登记动作时返回 null */
+    /** 实体正在使用的派生技对应的循环动作 (右键蓄力攻击用词条里写的动作), 不在使用或没有登记动作时返回 null */
     @Nullable
     public static ResourceLocation getUsingAnimation(LivingEntity entity) {
+        ChargeAttackModule charge = ChargeAttackModule.findUsing(entity);
+        if (charge != null) {
+            return charge.animation(entity);
+        }
+        StanceModule stance = StanceModule.findUsing(entity);
+        if (stance != null) {
+            return stance.animation();
+        }
         ModifierId active = getUsingModifier(entity);
         return active == null ? null : USING_ANIMATIONS.get(active);
     }

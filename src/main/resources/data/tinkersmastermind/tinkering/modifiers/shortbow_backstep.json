@@ -1,0 +1,13 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:backstep",
+      "input": "sneak_jump",
+      "distance": 3.0,
+      "charges": 1,
+      "cooldown": 100,
+      "interval": 0
+    }
+  ]
+}

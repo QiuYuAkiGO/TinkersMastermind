@@ -1,0 +1,26 @@
+{
+  "version": 3,
+  "name": "knock_slam",
+  "author": "Tinkers' Mastermind",
+  "description": "敲头 + 大力下劈 (矿脉锤连段分支): 先快速举锤敲下 (第 5 tick 敲到), 收回后举过头顶, 第 13 tick 加速砸下, 上身前弯, 左脚前跨, 停顿后恢复. 只动持锤手",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 19,
+    "stopTick": 27,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "body": {"bend": -5}},
+      {"tick": 5, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "body": {"bend": 18}},
+      {"tick": 5, "easing": "LINEAR", "rightLeg": {"pitch": 0}, "leftLeg": {"pitch": 0}},
+      {"tick": 7, "easing": "LINEAR", "rightArm": {"pitch": -35}, "body": {"bend": 15}},
+      {"tick": 10, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -170, "roll": 8}, "body": {"bend": -17}},
+      {"tick": 10, "easing": "LINEAR", "rightLeg": {"pitch": 0}, "leftLeg": {"pitch": 0}},
+      {"tick": 13, "easing": "EASEINQUAD", "rightArm": {"pitch": -35, "roll": 0}, "body": {"bend": 35}},
+      {"tick": 13, "easing": "EASEOUTQUAD", "rightLeg": {"pitch": 18}, "leftLeg": {"pitch": -25}},
+      {"tick": 19, "easing": "LINEAR", "rightArm": {"pitch": -38}, "body": {"bend": 32}, "rightLeg": {"pitch": 18}, "leftLeg": {"pitch": -25}}
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "tinkersmastermind:block/zombie_iron_block"
+    }
+  }
+}

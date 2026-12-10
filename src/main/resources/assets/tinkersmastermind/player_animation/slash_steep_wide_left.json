@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "slash_steep_wide_left",
+  "author": "Tinkers' Mastermind",
+  "description": "加大的反方向单侧砍 (矿脉锤左键第二下): slash_steep_wide 的另一个方向. 手臂越过身前从左上方头顶起手, 斜着砍到身前右下, 第 3 tick 砍到底, 身体随之向右扭. 挥动平面偏离竖直约 30 度; 各数值取对称的单侧砍到 slash_diagonal_left 之间 60% 处, 起手时肩膀前送避免手臂穿进头部. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 6,
+    "stopTick": 12,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -144, "yaw": -32, "roll": 0, "z": -1}, "rightItem": {"pitch": 0, "yaw": 0, "roll": 27}, "body": {"yaw": 10, "bend": -4}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -53, "yaw": 25, "roll": 0, "z": 0}, "rightItem": {"pitch": -23, "yaw": 0, "roll": 31}, "body": {"yaw": -10, "bend": 12}},
+      {"tick": 6, "easing": "LINEAR", "rightArm": {"pitch": -51, "yaw": 26, "roll": 0, "z": 0}, "rightItem": {"pitch": -23, "yaw": 0, "roll": 31}, "body": {"yaw": -11, "bend": 12}}
+    ]
+  }
+}

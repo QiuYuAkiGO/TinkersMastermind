@@ -1,0 +1,23 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:charge_attack",
+      "input": "left",
+      "sneaking": true,
+      "full_attacks": 1.5,
+      "peak_ticks": 4,
+      "decay_ticks": 20,
+      "decay_floor": 0.7,
+      "animation": "tinkersmastermind:smash_charge",
+      "release_animation": "tinkersmastermind:chop_strike",
+      "min_damage": 1.0,
+      "max_damage": 1.5,
+      "peak_crit": 1.0,
+      "two_handed": {
+        "animation": "tinkersmastermind:cleaver_raise",
+        "release_animation": "tinkersmastermind:cleaver_chop"
+      }
+    }
+  ]
+}

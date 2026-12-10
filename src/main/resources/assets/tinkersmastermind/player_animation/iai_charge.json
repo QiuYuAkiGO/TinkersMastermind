@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "iai_charge",
+  "author": "Tinkers' Mastermind",
+  "description": "居合蓄力 (武士刀长按右键): 持刀手越过身前压到左腰, 刀身平放、刀尖斜向左后下方 (像刀还在鞘里, 武士刀是大号模型, 刀身很长, 朝后上方会穿过左上臂), 左手前伸扶在刀镡后面 (握鞘). 整个人向左转、上身前倾, 右脚在前, 之后循环轻微蓄劲. 松开接 iai_slash. 只动两只手、上身和腿",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 8,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 8, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -50, "yaw": -50, "roll": 0, "z": -2}, "rightItem": {"pitch": -32, "yaw": 44, "roll": 89}, "leftArm": {"pitch": -40, "yaw": 0, "roll": 16}, "body": {"yaw": 25, "bend": 12}, "rightLeg": {"pitch": -14}, "leftLeg": {"pitch": 10}},
+      {"tick": 19, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -47}, "body": {"bend": 14}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -50}, "body": {"bend": 12}}
+    ]
+  }
+}

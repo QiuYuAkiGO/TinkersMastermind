@@ -1,0 +1,32 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:charge_attack",
+      "input": "left",
+      "sneaking": true,
+      "qi_cost": 3,
+      "full_attacks": 1.5,
+      "animation": "tinkersmastermind:smash_charge",
+      "release_animation": "tinkersmastermind:chop_strike",
+      "min_damage": 1.0,
+      "max_damage": 1.5,
+      "peak_crit": 1.0,
+      "projectile": {
+        "range": 16.0,
+        "speed": 1.6,
+        "require_full": true
+      },
+      "two_handed": {
+        "animation": "tinkersmastermind:katana_raise",
+        "release_animation": "tinkersmastermind:katana_chop"
+      }
+    },
+    {
+      "type": "tinkersmastermind:qi_energy",
+      "capacity": 3,
+      "melee_gain": 1,
+      "charge_gain": 2
+    }
+  ]
+}

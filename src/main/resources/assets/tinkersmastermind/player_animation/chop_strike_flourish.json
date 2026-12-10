@@ -12,11 +12,11 @@
     "degrees": true,
     "easeBeforeKeyframe": true,
     "moves": [
-      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "torso": {"bend": -8}, "leftLeg": {"pitch": -22}, "rightLeg": {"pitch": 12}},
-      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "torso": {"bend": 25}},
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "body": {"bend": -8}, "leftLeg": {"pitch": -22}, "rightLeg": {"pitch": 12}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "body": {"bend": 25}},
       {"tick": 3, "easing": "EASEOUTQUAD", "leftLeg": {"pitch": -20}, "rightLeg": {"pitch": 10}},
-      {"tick": 5, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -40}, "torso": {"bend": 18}},
-      {"tick": 14, "easing": "LINEAR", "rightArm": {"pitch": -40}, "torso": {"bend": 16}, "leftLeg": {"pitch": -20}, "rightLeg": {"pitch": 10}}
+      {"tick": 5, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -40}, "body": {"bend": 18}},
+      {"tick": 14, "easing": "LINEAR", "rightArm": {"pitch": -40}, "body": {"bend": 16}, "leftLeg": {"pitch": -20}, "rightLeg": {"pitch": 10}}
     ]
   }
 }

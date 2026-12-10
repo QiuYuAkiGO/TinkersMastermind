@@ -1,0 +1,10 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:guard",
+      "sneaking": true
+    }
+  ],
+  "priority": 150
+}

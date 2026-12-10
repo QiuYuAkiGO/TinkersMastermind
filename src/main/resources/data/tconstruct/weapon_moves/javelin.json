@@ -1,0 +1,8 @@
+{
+  "moves": {
+    "light": [ {"animation": "tinkersmastermind:thrust"}, {"animation": "tinkersmastermind:thrust", "shield_break": "low"}, {"animation": "tinkersmastermind:thrust", "shield_break": "low"} ],
+    "sprint": [ {"animation": "tinkersmastermind:thrust", "stagger": 40, "miss_effect": {"effect": "minecraft:mining_fatigue", "duration": 60, "level": 2}} ],
+    "jump": [ {"animation": "tinkersmastermind:thrust"} ]
+  },
+  "using_attack": {"using": "shield", "prefer_shield": true, "full_charge": true, "moves": [{"animation": "tinkersmastermind:thrust", "damage": 0.75}]}
+}

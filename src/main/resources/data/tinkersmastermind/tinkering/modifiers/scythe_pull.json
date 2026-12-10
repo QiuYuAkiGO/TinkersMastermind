@@ -1,0 +1,20 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:charge_attack",
+      "input": "right",
+      "full_ticks": 12,
+      "require_full": true,
+      "animation": "tinkersmastermind:hook_raise",
+      "release_animation": "tinkersmastermind:hook_throw",
+      "min_damage": 0.0,
+      "max_damage": 0.0,
+      "area": {
+        "reach": 7.0,
+        "side": 2.5,
+        "knockback": -1.0
+      }
+    }
+  ]
+}

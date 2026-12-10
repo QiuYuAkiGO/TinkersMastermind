@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "name": "pommel_strike",
+  "author": "Tinkers' Mastermind",
+  "description": "剑柄敲头 (蓄满松开): 第 0 tick 是 pommel_charge 的定格 (反握剑刃举过头顶), 2 tick 抡到身前、手腕下压, 剑柄朝前下方砸下 (rightItem pitch 180 -> 120, 手心仍在剑刃 9/16 处), 上身前压; 之后压到底、停顿. 结束后剑转回正握 (回到原版姿势或架势). 只动持剑手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 7,
+    "stopTick": 13,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -165, "yaw": 0, "roll": 8}, "rightItem": {"pitch": 180, "yaw": 0, "roll": 0, "x": 0, "y": 2.19, "z": -0.94}, "body": {"bend": -15}},
+      {"tick": 2, "easing": "EASEINQUAD", "rightArm": {"pitch": -80, "yaw": -5, "roll": 0}, "rightItem": {"pitch": 120, "yaw": 0, "roll": 0, "x": 0, "y": -1.27, "z": -4.65}, "body": {"bend": 20}},
+      {"tick": 4, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -65, "yaw": -5, "roll": 0}, "rightItem": {"pitch": 115, "yaw": 0, "roll": 0, "x": 0, "y": -1.7, "z": -4.76}, "body": {"bend": 25}},
+      {"tick": 7, "easing": "LINEAR", "rightArm": {"pitch": -63, "yaw": -5, "roll": 0}, "rightItem": {"pitch": 115, "yaw": 0, "roll": 0, "x": 0, "y": -1.7, "z": -4.76}, "body": {"bend": 24}}
+    ]
+  }
+}

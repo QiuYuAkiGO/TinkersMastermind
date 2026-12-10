@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "guard_push_backhand",
+  "author": "Tinkers' Mastermind",
+  "description": "反手格挡推 (劈刀、武士刀 W+左键第二下): 和格挡推一样 1 tick 推出、上身前压, 但右手横过胸前伸到左侧 (rightArm yaw -55, 肩膀前送 3 像素免得手臂穿进胸口), 身体向左扭, 手腕翻转让刀头斜向右上、刀身横在胸前, 刀尖方向和格挡推左右对称. 刀的倾斜不能只靠 roll: roll 绕手臂转, 手臂指向左前方时单靠 roll 往右倒的刀会朝前戳出去, 所以用 pitch 60 把刀身往回拉 (按 FirstPersonRig 同一套变换算过, 刀尖偏离身前平面约 23 度, 和格挡推相同). 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 4,
+    "stopTick": 10,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -60, "yaw": -30, "roll": 0, "z": 1}, "rightItem": {"pitch": 60, "yaw": 0, "roll": -75}, "body": {"yaw": 5, "bend": 0}},
+      {"tick": 1, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -82, "yaw": -55, "roll": 0, "z": -3}, "rightItem": {"pitch": 60, "yaw": 0, "roll": -75}, "body": {"yaw": 15, "bend": 14}},
+      {"tick": 4, "easing": "LINEAR", "rightArm": {"pitch": -80, "yaw": -55, "roll": 0, "z": -3}, "rightItem": {"pitch": 60, "yaw": 0, "roll": -75}, "body": {"yaw": 15, "bend": 13}}
+    ]
+  }
+}

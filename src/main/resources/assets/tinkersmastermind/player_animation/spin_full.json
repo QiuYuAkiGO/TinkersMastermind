@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "name": "spin_full",
+  "author": "Tinkers' Mastermind",
+  "description": "转一圈抡 (板斧 W+左键): 第 0 tick 手臂平伸在右侧、身体右扭蓄力, 第 2 tick 手臂伸向右前方、斧刃平放拖在手后, 然后整个人向左转一圈 (第 2 到 10 tick, 两头慢中间快, 由代码完成, 见 PlayerAnimatorCompat.SPINS), 转完时顺势把斧头从右前方扫到左侧, 第 11 tick 扫到底, 身体随之向左扭, 停顿后恢复. 第一人称镜头不转, 只显示从右往左抡的这一下. 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 12,
+    "stopTick": 18,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": 70, "roll": 0, "z": 0}, "rightItem": {"pitch": 0, "yaw": 0, "roll": -88}, "body": {"yaw": -30, "bend": 2}},
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -86, "yaw": 40, "roll": 0, "z": 0}, "rightItem": {"pitch": -25, "yaw": 0, "roll": -88}, "body": {"yaw": -20, "bend": 4}},
+      {"tick": 9, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": 20, "roll": 0, "z": 0}, "rightItem": {"pitch": -30, "yaw": 0, "roll": -87}, "body": {"yaw": 0, "bend": 6}},
+      {"tick": 11, "easing": "EASEINQUAD", "rightArm": {"pitch": -80, "yaw": -56, "roll": 0, "z": -2}, "rightItem": {"pitch": -35, "yaw": 0, "roll": -86}, "body": {"yaw": 34, "bend": 8}},
+      {"tick": 12, "easing": "LINEAR", "rightArm": {"pitch": -80, "yaw": -58, "roll": 0, "z": -2}, "rightItem": {"pitch": -35, "yaw": 0, "roll": -86}, "body": {"yaw": 35, "bend": 8}}
+    ]
+  }
+}

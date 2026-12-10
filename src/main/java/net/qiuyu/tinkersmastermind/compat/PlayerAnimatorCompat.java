@@ -25,20 +25,31 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.qiuyu.tinkersmastermind.TinkersMastermind;
 import net.qiuyu.tinkersmastermind.client.FirstPersonRig;
+import net.qiuyu.tinkersmastermind.combat.ChargeAttackModule;
+import net.qiuyu.tinkersmastermind.combat.StanceModule;
+import net.qiuyu.tinkersmastermind.combat.UsingAttackConfig;
+import net.qiuyu.tinkersmastermind.combat.WeaponMove;
+import net.qiuyu.tinkersmastermind.combat.WeaponMoveSet;
+import net.qiuyu.tinkersmastermind.combat.WeaponMoves;
+import net.qiuyu.tinkersmastermind.combat.network.ActionAnimPacket;
 import org.joml.Vector3f;
 import org.slf4j.Logger;
 
 import javax.annotation.Nullable;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 /**
  * playerAnimator 联动, 仅客户端.
  * <p>
  * 这是唯一引用 playerAnimator 的类, 只能在 {@link SkillAnimations#isAvailable()} 为 true 时调用, 否则会因找不到类而崩溃.
  * 每个玩家身上挂一层 {@link SkillLayer}: 蓄力动作和下落举刀由客户端每 tick 按玩家状态切换,
- * 派生技释放动作由服务端发包触发, 武器攻击动作由攻击者的客户端触发并经服务端转发.
+ * 派生技释放动作由服务端发包触发, 武器招式动作 (含长按左键蓄力、使用中攻击) 由攻击者的客户端触发并经服务端转发.
+ * 武器的招式 (每种输入播放哪个动作) 来自数据包, 见 {@link WeaponMoves}.
  * 动作文件支持 F3+T 重载资源后立即生效, 方便调整.
  */
 public final class PlayerAnimatorCompat {
@@ -54,6 +65,8 @@ public final class PlayerAnimatorCompat {
     private static final int FADE_OUT = 5;
     /** 松手后保持蓄力姿势等待服务端释放动作的最长时间 (tick), 等不到 (如蓄力不足) 就淡出 */
     private static final int RELEASE_GRACE = 6;
+    /** 左键蓄力 (长按左键或架势中长按左键) 松开后这么多 tick 内不开始使用中动作: 架势中打出时还按着右键, 等打出的动作做完再回到架势 */
+    private static final int CHARGE_RELEASE_GRACE = 8;
     /** 落地后放下武器的时长 (tick) */
     private static final int LAND_FADE = 6;
     /** 腾空动作开始后至少过这么多 tick 才检测落地, 避免起跳瞬间还算在地面上 */
@@ -72,43 +85,126 @@ public final class PlayerAnimatorCompat {
     private static final double DROP_STEP = 0.25;
     /** 举刀幅度不到这个比例时攻击, 按没举刀处理 (快速抬手劈出), 避免一下子把手甩到头顶 */
     private static final float HIGH_RAISE_WEIGHT = 0.5f;
-    /** 左右侧砍: 上次侧砍后这么多 tick 内再攻击算连续攻击, 换另一侧砍; 超过则重新从右侧砍开始 */
-    private static final int COMBO_WINDOW = 40;
+
+    // 代码里直接用到的动作文件, 其余武器动作都由招式文件指定
+    /** 劈: 从较高处下落时逐渐举起武器, 保持到落地 (客户端自行触发, 幅度随离地高度变化) */
+    private static final ResourceLocation CHOP_FALL_RAISE = id("chop_fall_raise");
+    /** 劈 + 剑花 (举着武器时从头顶劈下), 剑花由代码完成 */
+    private static final ResourceLocation CHOP_STRIKE_FLOURISH = id("chop_strike_flourish");
+    /** 劈 + 剑花 (没举武器时快速抬手劈出) */
+    private static final ResourceLocation CHOP_QUICK_STRIKE_FLOURISH = id("chop_quick_strike_flourish");
+    /** 转一圈抡 (板斧 W+左键), 整个人转的一圈由代码完成 */
+    private static final ResourceLocation SPIN_FULL = id("spin_full");
+    /** 双手握戟转一圈 (戟的蓄力回旋斩), 整个人转的一圈由代码完成 */
+    private static final ResourceLocation HALBERD_SPIN = id("halberd_spin");
+    private static final ResourceLocation DUAL_THRUST = id("dual_thrust");
+    private static final ResourceLocation DUAL_SPIN = id("dual_spin");
 
     /**
      * 动作里由代码完成的整圈旋转. 关键帧转满一圈后回到原位时会反着转回去, 所以整圈旋转不写在动作文件里.
      * 转满一圈和没转是同一个姿势, 转完直接去掉, 不会跳动.
-     * @param part     身体部位, 同动作文件里的名字
-     * @param axis     旋转轴: (1,0,0) 为 pitch
-     * @param start    从第几 tick 开始转
-     * @param duration 转一圈用多少 tick
-     * @param degrees  转多少度, 必须是 360 的整数倍. rightItem 的 pitch 为负时刀尖先向下转
-     * @param easeOut  true 为一开始就最快 (出手无前摇), false 为两头慢中间快
+     * @param part        身体部位, 同动作文件里的名字; body 为整个人
+     * @param axis        旋转轴: (1,0,0) 为 pitch, (0,1,0) 为 yaw
+     * @param start       从第几 tick 开始转
+     * @param duration    转一圈用多少 tick
+     * @param degrees     转多少度, 必须是 360 的整数倍. rightItem 的 pitch 为负时刀尖先向下转; body 的 yaw 为正时向左转
+     * @param easeOut     true 为一开始就最快 (出手无前摇), false 为两头慢中间快
+     * @param firstPerson 第一人称是否也转. 整个人转圈时镜头不跟着转, 第一人称只显示关键帧里的挥动, 否则武器会绕着镜头转
      */
-    private record Spin(String part, Vec3f axis, int start, int duration, float degrees, boolean easeOut) {}
+    private record Spin(String part, Vec3f axis, int start, int duration, float degrees, boolean easeOut, boolean firstPerson) {}
 
     private static final Vec3f PITCH = new Vec3f(1, 0, 0);
+    private static final Vec3f YAW = new Vec3f(0, 1, 0);
     private static final Map<ResourceLocation, Spin> SPINS = Map.of(
         // 剑花: 劈下去以后把武器顺着劈的方向前后转一圈, 用半秒转完, 两头慢中间快, 看得清
-        WeaponAttacks.CHOP_STRIKE_FLOURISH, new Spin("rightItem", PITCH, 3, 10, -360, false),
-        WeaponAttacks.CHOP_QUICK_STRIKE_FLOURISH, new Spin("rightItem", PITCH, 5, 10, -360, false)
+        CHOP_STRIKE_FLOURISH, new Spin("rightItem", PITCH, 3, 10, -360, false, true),
+        CHOP_QUICK_STRIKE_FLOURISH, new Spin("rightItem", PITCH, 5, 10, -360, false, true),
+        // 转一圈抡: 手臂平伸, 整个人向左转一圈 (斧头从右边领先), 两头慢中间快
+        SPIN_FULL, new Spin("body", YAW, 2, 8, 360, false, false),
+        // 双手握戟转一圈: 戟柄横在身前伸向右边, 整个人向左转一圈, 同上
+        HALBERD_SPIN, new Spin("body", YAW, 2, 8, 360, false, false),
+        // 双持转一圈: 两手平伸在两侧, 整个人向左转一圈, 同上
+        DUAL_SPIN, new Spin("body", YAW, 2, 8, 360, false, false)
     );
 
-    /** 第一人称也按动作显示武器的动作, 见 {@link #firstPersonPose}. 锤击有自己的第一人称姿势, 不在这里 */
-    private static final Set<ResourceLocation> FIRST_PERSON = Set.of(
-        WeaponAttacks.SLASH_DIAGONAL_RIGHT, WeaponAttacks.SLASH_DIAGONAL_LEFT, WeaponAttacks.SLASH_STEEP,
-        WeaponAttacks.SLASH_HORIZONTAL_RIGHT, WeaponAttacks.SLASH_HORIZONTAL_LEFT,
-        WeaponAttacks.THRUST_ANIMATION, WeaponAttacks.FLICK_ANIMATION, WeaponAttacks.PUSH_ANIMATION,
-        WeaponAttacks.SPIN_ANIMATION, WeaponAttacks.SPIN_SLASH_ANIMATION,
-        WeaponAttacks.CHOP_FALL_RAISE, WeaponAttacks.CHOP_STRIKE, WeaponAttacks.CHOP_QUICK_STRIKE,
-        WeaponAttacks.CHOP_STRIKE_FLOURISH, WeaponAttacks.CHOP_QUICK_STRIKE_FLOURISH,
-        SkillAnimations.LEAP_SLASH_RAISE
-    );
+    /** 两只手都在动的动作 (双持同时打): 第一人称连副手也按动作显示, 见 {@link #firstPersonPose(AbstractClientPlayer, float, boolean)} */
+    private static final Set<ResourceLocation> BOTH_HANDS = Set.of(DUAL_THRUST, DUAL_SPIN);
+
+    /** 正在为第一人称取姿势, 见 {@link Spin#firstPerson()}. 只在渲染线程上读写 */
+    private static boolean extractingFirstPerson;
+
+    /**
+     * 第一人称也按动作显示的派生技动作, 见 {@link #firstPersonPose}. 武器招式和下落举刀总是按动作显示;
+     * 锤击有自己的第一人称姿势, 不在这里
+     */
+    private static final Set<ResourceLocation> FIRST_PERSON_SKILLS = Set.of(SkillAnimations.LEAP_SLASH_RAISE);
 
     /** 已经报过缺失的动作, 避免刷屏 */
     private static final Set<ResourceLocation> MISSING = new HashSet<>();
 
+    /**
+     * 原版潜行会改动的轴: 上身前倾 (pitch) 并下移 (y), 手臂随肩膀下移 (y), 腿向后、向下移 (z, y).
+     * playerAnimator 读取动作文件时, 动作写到的身体部位的所有轴都会启用, 没写的轴取站立时的默认值. 例如写了 torso
+     * 的任意一项 (以前的动作写的是 torso 的弯曲), 潜行时上身就会被扳直、抬回站立的高度, 而腿还在潜行时的位置 (向后
+     * 4 像素), 看起来上身直直地平移到了腿的前面; 写了持武器的手臂, 这边的肩膀就回到站立高度, 两边肩膀一高一低.
+     * 这些轴动作文件里没写时关掉, 沿用原版的姿势 (潜行或站立).
+     * <p>
+     * 其他没写的轴保持默认值. 上身 (torso) 即使动作里一项都没写, 也总是启用: 原版攻击时上身会左右扭动 (最多约 11°),
+     * 不启用的话会叠加到招式上 (招式的转身写在 body 上, 是整个人转)
+     */
+    private static final Map<String, List<Function<KeyframeAnimation.StateCollection, KeyframeAnimation.StateCollection.State>>> CROUCH_AXES = Map.of(
+        "torso", List.of(part -> part.pitch, part -> part.y),
+        "rightArm", List.of(part -> part.y),
+        "leftArm", List.of(part -> part.y),
+        "rightLeg", List.of(part -> part.y, part -> part.z),
+        "leftLeg", List.of(part -> part.y, part -> part.z)
+    );
+
+    /** 去掉了潜行轴的动作, 按动作 id 缓存; 重载资源后原动作换了新对象, 重新生成. 只在客户端主线程上读写 */
+    private static final Map<ResourceLocation, CrouchSafe> CROUCH_SAFE = new HashMap<>();
+
+    private record CrouchSafe(KeyframeAnimation source, KeyframeAnimation animation) {}
+
     private PlayerAnimatorCompat() {}
+
+    private static ResourceLocation id(String name) {
+        return new ResourceLocation(TinkersMastermind.MOD_ID, name);
+    }
+
+    /** 取动作, 上身总是启用, 再关掉动作里没写的潜行轴, 见 {@link #CROUCH_AXES}. 动作不存在时返回 null */
+    @Nullable
+    private static KeyframeAnimation loadAnimation(ResourceLocation id) {
+        KeyframeAnimation source = PlayerAnimationRegistry.getAnimation(id);
+        if (source == null) {
+            return null;
+        }
+        CrouchSafe cached = CROUCH_SAFE.get(id);
+        if (cached == null || cached.source() != source) {
+            cached = new CrouchSafe(source, crouchSafe(source));
+            CROUCH_SAFE.put(id, cached);
+        }
+        return cached.animation();
+    }
+
+    private static KeyframeAnimation crouchSafe(KeyframeAnimation source) {
+        KeyframeAnimation.AnimationBuilder builder = source.mutableCopy();
+        KeyframeAnimation.StateCollection torso = builder.getPart("torso");
+        if (torso != null) {
+            torso.fullyEnablePart(true);
+        }
+        CROUCH_AXES.forEach((name, axes) -> {
+            KeyframeAnimation.StateCollection part = builder.getPart(name);
+            if (part != null) {
+                for (Function<KeyframeAnimation.StateCollection, KeyframeAnimation.StateCollection.State> axis : axes) {
+                    KeyframeAnimation.StateCollection.State state = axis.apply(part);
+                    if (state.length() == 0) {
+                        state.setEnabled(false);
+                    }
+                }
+            }
+        });
+        return builder.build();
+    }
 
     /** 客户端初始化时调用 */
     public static void init() {
@@ -125,19 +221,73 @@ public final class PlayerAnimatorCompat {
         }
     }
 
-    /** 收到服务端转发的其他玩家的攻击时调用 */
-    public static void attack(int entityId, WeaponAttacks.AttackType type) {
+    /** 收到服务端转发的其他玩家的出招时调用, 按这个玩家手里的武器查招式 */
+    public static void playMove(int entityId, WeaponMove move) {
         AbstractClientPlayer player = getPlayer(entityId);
         if (player != null) {
-            attack(player, type);
+            playMove(player, move);
         }
     }
 
-    /** 玩家攻击了一次 (本地玩家按下攻击键时直接调用) */
-    public static void attack(AbstractClientPlayer player, WeaponAttacks.AttackType type) {
+    /** 玩家出了一招 (本地玩家按下攻击键时直接调用) */
+    public static void playMove(AbstractClientPlayer player, WeaponMove move) {
         SkillLayer layer = getLayer(player);
         if (layer != null) {
-            layer.attack(player, type);
+            layer.playMove(player, move);
+        }
+    }
+
+    /** 玩家开始长按左键蓄力: 循环播放蓄力动作, 直到松开 (播放松开的那一招) 或取消 */
+    public static void startCharge(AbstractClientPlayer player, ResourceLocation animation) {
+        SkillLayer layer = getLayer(player);
+        if (layer != null) {
+            layer.startCharge(player, animation);
+        }
+    }
+
+    /** 蓄力被取消: 蓄力动作淡出 */
+    public static void stopCharge(AbstractClientPlayer player) {
+        SkillLayer layer = getLayer(player);
+        if (layer != null) {
+            layer.stopCharge();
+        }
+    }
+
+    /**
+     * 收到服务端转发的其他玩家的蓄力或使用中攻击时调用, 按这个玩家手里的武器查动作
+     * @param step 使用中攻击的连段第几下; 蓄力时为蓄力输入 ({@link ChargeAttackModule.Input}) 的序号
+     */
+    public static void playAction(int entityId, ActionAnimPacket.Kind kind, int step) {
+        AbstractClientPlayer player = getPlayer(entityId);
+        SkillLayer layer = player == null ? null : getLayer(player);
+        if (layer == null) {
+            return;
+        }
+        if (kind == ActionAnimPacket.Kind.USING_ATTACK) {
+            WeaponMoveSet moves = WeaponMoves.get(true, player.getMainHandItem());
+            UsingAttackConfig usingAttack = moves == null ? null : moves.usingAttack();
+            if (usingAttack != null) {
+                layer.playMove(player, usingAttack.get(step));
+            }
+            return;
+        }
+        ChargeAttackModule.Input[] inputs = ChargeAttackModule.Input.values();
+        ChargeAttackModule charge = ChargeAttackModule.find(player.getMainHandItem(), inputs[Math.floorMod(step, inputs.length)]);
+        switch (kind) {
+            case CHARGE_START -> {
+                if (charge != null) {
+                    layer.startCharge(player, charge.animation(player));
+                }
+            }
+            case CHARGE_RELEASE, CHARGE_RELEASE_SNEAK -> {
+                if (charge != null) {
+                    layer.playMove(player, new WeaponMove(charge.releaseAnimation(player, kind == ActionAnimPacket.Kind.CHARGE_RELEASE_SNEAK), null, 1));
+                } else {
+                    layer.stopCharge();
+                }
+            }
+            case CHARGE_CANCEL -> layer.stopCharge();
+            default -> {}
         }
     }
 
@@ -147,13 +297,28 @@ public final class PlayerAnimatorCompat {
      */
     @Nullable
     public static FirstPersonRig.Pose firstPersonPose(AbstractClientPlayer player, float partialTick) {
+        return firstPersonPose(player, partialTick, false);
+    }
+
+    /**
+     * 同 {@link #firstPersonPose(AbstractClientPlayer, float)}, offhand 为 true 时取另一只手 (副手) 的姿势:
+     * 只有两只手都在动的动作 (双持同时打) 才有, 其他动作的副手保持原版, 返回 null
+     */
+    @Nullable
+    public static FirstPersonRig.Pose firstPersonPose(AbstractClientPlayer player, float partialTick, boolean offhand) {
         SkillLayer layer = getLayer(player);
-        if (layer == null || !layer.firstPerson || !layer.isActive()) {
+        if (layer == null || !layer.firstPerson || !layer.isActive() || offhand && !layer.bothHands) {
             return null;
         }
         layer.setupAnim(partialTick);
         // 握把修正在最外层, 这里取它里面一层 (镜像) 的数值, 握把由第一人称按还原后的转动重新算
-        return PoseExtractor.extract(layer.mirror, layer.mirror.isEnabled(), partialTick);
+        extractingFirstPerson = true;
+        try {
+            // 镜像 (左手持武器) 时持武器的是左手; 副手是另一只
+            return PoseExtractor.extract(layer.mirror, layer.mirror.isEnabled() != offhand, partialTick);
+        } finally {
+            extractingFirstPerson = false;
+        }
     }
 
     @Nullable
@@ -185,10 +350,15 @@ public final class PlayerAnimatorCompat {
     /** 每个玩家一层, 最外层套一个镜像修饰器, 用于左手持握 */
     private static class SkillLayer extends ModifierLayer<IAnimation> {
         private final MirrorModifier mirror = new BendFixedMirrorModifier();
-        /** 当前正在播放的蓄力动作, 没有则为 null */
+        /** 当前正在播放的使用中动作 (右键蓄力), 没有则为 null */
         @Nullable
         private ResourceLocation using;
         private int grace;
+        /**
+         * 使用中动作刚被松开的动作或取消接管, 这么多 tick 内不再开始使用中动作: 服务端的"停止使用"同步得比动作包晚,
+         * 其他玩家那边这期间看起来还在使用, 会把蓄力动作重新播一遍盖住松开的动作
+         */
+        private int usingSuppressed;
         /** 当前保持到落地的动作 (服务端触发, 如跳斩起跳), 没有则为 null */
         @Nullable
         private ResourceLocation airborne;
@@ -201,11 +371,12 @@ public final class PlayerAnimatorCompat {
         private int airTicks;
         /** 本次离地已经攻击过, 落地前不再重新举刀 */
         private boolean struck;
-        /** 上一次侧砍是不是右侧砍, 以及砍的时间 (玩家的 tickCount) */
-        private boolean lastSlashFromRight;
-        private int lastSlashTick;
         /** 当前动作在第一人称也按动作显示 */
         private boolean firstPerson;
+        /** 当前动作两只手都在动 (双持同时打), 第一人称副手也按动作显示 */
+        private boolean bothHands;
+        /** 是否正在播放长按左键的蓄力动作 (等松开或取消) */
+        private boolean charging;
 
         SkillLayer() {
             mirror.setEnabled(false);
@@ -215,12 +386,15 @@ public final class PlayerAnimatorCompat {
         }
 
         void play(ResourceLocation id, boolean mirrored, int fade) {
-            play(id, mirrored, fade, 1);
+            play(id, mirrored, fade, 1, FIRST_PERSON_SKILLS.contains(id));
         }
 
-        /** @param weight 动作幅度, 占完整幅度的比例, 1 为原样播放 */
-        void play(ResourceLocation id, boolean mirrored, int fade, float weight) {
-            KeyframeAnimation animation = PlayerAnimationRegistry.getAnimation(id);
+        /**
+         * @param weight      动作幅度, 占完整幅度的比例, 1 为原样播放
+         * @param firstPerson 第一人称是否也按动作显示
+         */
+        void play(ResourceLocation id, boolean mirrored, int fade, float weight, boolean firstPerson) {
+            KeyframeAnimation animation = loadAnimation(id);
             if (animation == null) {
                 if (MISSING.add(id)) {
                     LOGGER.warn("Missing player animation {}", id);
@@ -228,7 +402,8 @@ public final class PlayerAnimatorCompat {
                 return;
             }
             mirror.setEnabled(mirrored);
-            firstPerson = FIRST_PERSON.contains(id);
+            this.firstPerson = firstPerson;
+            this.bothHands = BOTH_HANDS.contains(id);
             IAnimation player = new KeyframeAnimationPlayer(animation);
             Spin spin = SPINS.get(id);
             if (spin != null) {
@@ -245,15 +420,17 @@ public final class PlayerAnimatorCompat {
             switch (mode) {
                 case ONCE -> {
                     // 释放动作接管了蓄力或腾空动作, 不再需要淡出
-                    using = null;
+                    takeOverUsing();
                     airborne = null;
                     falling = false;
+                    charging = false;
                     play(animation, mirrored, FADE_IN_RELEASE);
                 }
                 case UNTIL_LANDING -> {
                     // 跳斩起跳会顶替普通的下落举刀
                     using = null;
                     falling = false;
+                    charging = false;
                     airborne = animation;
                     airborneTicks = 0;
                     play(animation, mirrored, FADE_IN_USING);
@@ -261,53 +438,70 @@ public final class PlayerAnimatorCompat {
             }
         }
 
-        /** 玩家用登记过的武器攻击了一次 (打中或挥空), 按武器和攻击类型播放动作 */
-        void attack(AbstractClientPlayer player, WeaponAttacks.AttackType type) {
-            WeaponAttacks.Actions actions = WeaponAttacks.get(player.getMainHandItem());
-            if (actions == null) {
-                return;
-            }
-            // 举着武器 (跳斩起跳或较高处下落举刀) 时, 不论哪种攻击都从头顶劈下
+        /** 玩家出了一招 (打中或挥空) */
+        void playMove(AbstractClientPlayer player, WeaponMove move) {
+            // 举着武器 (跳斩起跳或较高处下落举刀) 时, 有举刀版本的招式改用举刀版本 (从头顶劈下)
             boolean raised = airborne != null || falling && raiseWeight >= HIGH_RAISE_WEIGHT;
-            WeaponAttacks.Action action = raised && actions.crit().isChop() ? actions.crit() : actions.get(type);
-            ResourceLocation animation = switch (action) {
-                case DIAGONAL_SLASHES -> nextSlashFromRight(player) ? WeaponAttacks.SLASH_DIAGONAL_RIGHT : WeaponAttacks.SLASH_DIAGONAL_LEFT;
-                case DIAGONAL_SLASH -> WeaponAttacks.SLASH_STEEP;
-                case HORIZONTAL_SLASHES -> nextSlashFromRight(player) ? WeaponAttacks.SLASH_HORIZONTAL_RIGHT : WeaponAttacks.SLASH_HORIZONTAL_LEFT;
-                case HORIZONTAL_SLASH -> WeaponAttacks.SLASH_HORIZONTAL_RIGHT;
-                case THRUST -> WeaponAttacks.THRUST_ANIMATION;
-                case FLICK -> WeaponAttacks.FLICK_ANIMATION;
-                case PUSH -> WeaponAttacks.PUSH_ANIMATION;
-                case SPIN -> WeaponAttacks.SPIN_ANIMATION;
-                case SPIN_SLASH -> WeaponAttacks.SPIN_SLASH_ANIMATION;
-                case CHOP -> raised ? WeaponAttacks.CHOP_STRIKE : WeaponAttacks.CHOP_QUICK_STRIKE;
-                case CHOP_FLOURISH -> raised ? WeaponAttacks.CHOP_STRIKE_FLOURISH : WeaponAttacks.CHOP_QUICK_STRIKE_FLOURISH;
-            };
-            // 攻击接管了举刀动作, 本次离地不再重新举刀 (落地时自动清除)
+            // 攻击接管了举刀动作, 本次离地不再重新举刀 (落地时自动清除); 也接管右键蓄力的动作 (松开右键)
+            takeOverUsing();
+            if (charging) {
+                usingSuppressed = Math.max(usingSuppressed, CHARGE_RELEASE_GRACE);
+            }
             airborne = null;
             falling = false;
+            charging = false;
             struck = true;
-            play(animation, SkillAnimations.isLeftArm(player, InteractionHand.MAIN_HAND), FADE_IN_RELEASE);
+            play(move.animation(raised), SkillAnimations.isLeftArm(player, InteractionHand.MAIN_HAND), FADE_IN_RELEASE, 1, true);
         }
 
-        /** 左右侧砍: 连续攻击时换另一侧砍, 隔太久没攻击就从右侧砍开始 */
-        private boolean nextSlashFromRight(AbstractClientPlayer player) {
-            boolean combo = player.tickCount - lastSlashTick <= COMBO_WINDOW;
-            boolean fromRight = !(combo && lastSlashFromRight);
-            lastSlashFromRight = fromRight;
-            lastSlashTick = player.tickCount;
-            return fromRight;
+        /** 开始长按左键蓄力: 接管下落举刀等动作, 循环播放蓄力动作, 第一人称也按动作显示 */
+        void startCharge(AbstractClientPlayer player, ResourceLocation animation) {
+            using = null;
+            airborne = null;
+            falling = false;
+            charging = true;
+            play(animation, SkillAnimations.isLeftArm(player, InteractionHand.MAIN_HAND), FADE_IN_USING, 1, true);
         }
 
-        /** 按玩家当前的使用状态开始或结束蓄力动作 */
+        /** 蓄力取消 (长按左键或右键): 淡出回到原版姿势 (没在蓄力时什么都不做) */
+        void stopCharge() {
+            if (charging || using != null) {
+                charging = false;
+                takeOverUsing();
+                fadeOut(FADE_OUT);
+            }
+        }
+
+        /** 使用中动作被接管 (松开或取消), 暂时不再开始使用中动作, 见 {@link #usingSuppressed} */
+        private void takeOverUsing() {
+            if (using != null) {
+                using = null;
+                usingSuppressed = RELEASE_GRACE;
+            }
+        }
+
+        /** 按玩家当前的使用状态开始或结束蓄力动作; 左键蓄力 (架势中长按左键时也在使用物品) 期间不管, 由蓄力自己的开始、松开、取消处理 */
         void updateUsing(AbstractClientPlayer player) {
+            if (charging) {
+                return;
+            }
             ResourceLocation wanted = SkillAnimations.getUsingAnimation(player);
+            if (usingSuppressed > 0) {
+                usingSuppressed--;
+                if (using == null) {
+                    return;
+                }
+            }
             if (wanted != null) {
                 if (!wanted.equals(using)) {
                     using = wanted;
                     airborne = null;
                     falling = false;
-                    play(wanted, SkillAnimations.isLeftArm(player, player.getUsedItemHand()), FADE_IN_USING);
+                    charging = false;
+                    // 右键蓄力和架势的姿势第一人称也按动作显示
+                    boolean firstPerson = FIRST_PERSON_SKILLS.contains(wanted) || ChargeAttackModule.findUsing(player) != null
+                        || StanceModule.isInStance(player);
+                    play(wanted, SkillAnimations.isLeftArm(player, player.getUsedItemHand()), FADE_IN_USING, 1, firstPerson);
                 }
                 grace = RELEASE_GRACE;
             } else if (using != null && --grace <= 0) {
@@ -330,8 +524,8 @@ public final class PlayerAnimatorCompat {
         }
 
         /**
-         * 暴击是劈的武器: 离地面足够高且开始下落时逐渐举起武器, 离地越高举得越高, 落地自然放下.
-         * 空中攻击时的劈出见 {@link #attack}
+         * 跳跃招式有举刀版本的武器 (劈): 离地面足够高且开始下落时逐渐举起武器, 离地越高举得越高, 落地自然放下.
+         * 空中攻击时的劈出见 {@link #playMove}
          */
         void updateFalling(AbstractClientPlayer player) {
             if (!SkillAnimations.isAirborne(player)) {
@@ -344,7 +538,8 @@ public final class PlayerAnimatorCompat {
                 return;
             }
             airTicks++;
-            boolean holding = WeaponAttacks.raisesWhenFalling(player.getMainHandItem());
+            WeaponMoveSet moves = WeaponMoves.get(true, player.getMainHandItem());
+            boolean holding = moves != null && moves.raisesWhenFalling();
             if (falling) {
                 // 空中换掉了武器
                 if (!holding) {
@@ -355,11 +550,11 @@ public final class PlayerAnimatorCompat {
             }
             // 跳斩起跳、蓄力等动作进行中, 或本次离地已经攻击过时不触发
             boolean descending = player.getY() < player.yo - 0.01;
-            if (holding && descending && airTicks >= FALL_MIN_AIR_TICKS && airborne == null && using == null && !struck && isHighAbove(player, MIN_RAISE_FALL)) {
+            if (holding && descending && airTicks >= FALL_MIN_AIR_TICKS && airborne == null && using == null && !charging && !struck && isHighAbove(player, MIN_RAISE_FALL)) {
                 falling = true;
                 float progress = (float) ((measureDrop(player) - MIN_RAISE_FALL) / (FULL_RAISE_FALL - MIN_RAISE_FALL));
                 raiseWeight = Mth.lerp(progress, MIN_RAISE_WEIGHT, 1f);
-                play(WeaponAttacks.CHOP_FALL_RAISE, SkillAnimations.isLeftArm(player, InteractionHand.MAIN_HAND), FADE_IN_USING, raiseWeight);
+                play(CHOP_FALL_RAISE, SkillAnimations.isLeftArm(player, InteractionHand.MAIN_HAND), FADE_IN_USING, raiseWeight, true);
             }
         }
 
@@ -420,7 +615,8 @@ public final class PlayerAnimatorCompat {
             }
             weight = Math.min(weight, 1);
             Vec3f pivot = new Vec3f(left ? 5 : -5, 2, 0);
-            Vec3f bend = source.get3DTransform("torso", TransformType.BEND, tickDelta, Vec3f.ZERO);
+            // 上身弯曲写在 body 上: playerAnimator 只让头和手臂跟着 body 的弯曲走, torso 的弯曲只弯上身这一块
+            Vec3f bend = source.get3DTransform("body", TransformType.BEND, tickDelta, Vec3f.ZERO);
             return new FirstPersonRig.Pose(weight, left,
                 source.get3DTransform("body", TransformType.ROTATION, tickDelta, Vec3f.ZERO).getY() / weight,
                 bend.getX() / weight, bend.getY() / weight,
@@ -492,7 +688,7 @@ public final class PlayerAnimatorCompat {
         @Override
         public Vec3f get3DTransform(String modelName, TransformType type, float tickDelta, Vec3f value0) {
             Vec3f value = super.get3DTransform(modelName, type, tickDelta, value0);
-            if (type != TransformType.ROTATION || !spin.part().equals(modelName)) {
+            if (type != TransformType.ROTATION || !spin.part().equals(modelName) || extractingFirstPerson && !spin.firstPerson()) {
                 return value;
             }
             float progress = (ticks + tickDelta - spin.start()) / spin.duration();

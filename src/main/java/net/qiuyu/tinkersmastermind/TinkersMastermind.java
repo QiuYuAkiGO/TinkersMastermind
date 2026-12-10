@@ -10,6 +10,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.qiuyu.tinkersmastermind.combat.hook.TMMHooks;
 import net.qiuyu.tinkersmastermind.recipe.ModRecipes;
 import net.qiuyu.tinkersmastermind.register.*;
 
@@ -29,8 +30,10 @@ public class TinkersMastermind {
         ModCreativeTabs.CREATIVE_MODE_TABS.register(bus);
         ModModifiers.MODIFIERS.register(bus);
         ModEffects.EFFECTS.register(bus);
+        ModParticles.PARTICLES.register(bus);
         ModRecipes.register(bus);
         ModModifiers.initModules();
+        TMMHooks.init();
         ModNetwork.register();
     }
 

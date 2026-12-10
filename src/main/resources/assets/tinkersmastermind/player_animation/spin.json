@@ -2,7 +2,7 @@
   "version": 3,
   "name": "spin",
   "author": "Tinkers' Mastermind",
-  "description": "胸前横扫半圈抡锤 (大锤重推): 第 0 tick 手臂平伸在右侧, 身体右扭, 然后加速在胸前水平扫过 180 度到左侧, 第 4 tick 扫到底, 身体随之向左扭, 停顿后恢复. rightItem roll 让武器材质面落在挥动平面上, 刀身略微拖在手后面 (和原版挥手一致), pitch 让手腕带一点角度但仍握在手心. 只动持武器的手和上身",
+  "description": "胸前横扫半圈抡锤 (大锤 W+左键, 即原来的大锤重推): 第 0 tick 手臂平伸在右侧, 身体右扭, 然后加速在胸前水平扫过 180 度到左侧, 第 4 tick 扫到底, 身体随之向左扭, 停顿后恢复. rightItem roll 让武器材质面落在挥动平面上, 刀身略微拖在手后面 (和原版挥手一致), pitch 让手腕带一点角度但仍握在手心. 只动持武器的手和上身",
   "emote": {
     "beginTick": 0,
     "endTick": 8,
@@ -12,9 +12,9 @@
     "degrees": true,
     "easeBeforeKeyframe": true,
     "moves": [
-      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": 66, "roll": 0, "z": 0}, "rightItem": {"pitch": 0, "yaw": 0, "roll": -88}, "body": {"yaw": -24}, "torso": {"bend": 2}},
-      {"tick": 4, "easing": "EASEINQUAD", "rightArm": {"pitch": -80, "yaw": -56, "roll": 0, "z": -2}, "rightItem": {"pitch": -35, "yaw": 0, "roll": -86}, "body": {"yaw": 34}, "torso": {"bend": 8}},
-      {"tick": 8, "easing": "LINEAR", "rightArm": {"pitch": -80, "yaw": -58, "roll": 0, "z": -2}, "rightItem": {"pitch": -35, "yaw": 0, "roll": -86}, "body": {"yaw": 35}, "torso": {"bend": 8}}
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -84, "yaw": 66, "roll": 0, "z": 0}, "rightItem": {"pitch": 0, "yaw": 0, "roll": -88}, "body": {"yaw": -24, "bend": 2}},
+      {"tick": 4, "easing": "EASEINQUAD", "rightArm": {"pitch": -80, "yaw": -56, "roll": 0, "z": -2}, "rightItem": {"pitch": -35, "yaw": 0, "roll": -86}, "body": {"yaw": 34, "bend": 8}},
+      {"tick": 8, "easing": "LINEAR", "rightArm": {"pitch": -80, "yaw": -58, "roll": 0, "z": -2}, "rightItem": {"pitch": -35, "yaw": 0, "roll": -86}, "body": {"yaw": 35, "bend": 8}}
     ]
   }
 }

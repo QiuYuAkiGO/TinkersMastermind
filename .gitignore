@@ -22,5 +22,6 @@ eclipse
 run
 runs
 run-data
-src/generated
+# datagen 的缓存不提交; 生成的资源 (语言、模型) 要提交, 打包时 (包括 GitHub Actions) 直接用
+src/generated/resources/.cache
 repo

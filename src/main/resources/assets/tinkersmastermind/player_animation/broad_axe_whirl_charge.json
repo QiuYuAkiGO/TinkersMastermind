@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "broad_axe_whirl_charge",
+  "author": "Tinkers' Mastermind",
+  "description": "旋风霹雳斩起势 (板斧长按右键): 双手握斧, 左手握柄尾、右手往上 5px (rightItem 的 x/y/z 把斧子沿柄往下挪, 让右手握在柄上段), 两手在右胯前, 斧柄平拖向正后方、斧面平放、斧刃朝外 (朝向转圈的方向, 松手向左转时刃在前), 整个人向右扭、上身前倾, 之后循环轻微蓄劲 (只动上身, 两只手跟着上身走, 不会松开). 位置按板斧的大号模型算的 (笔记 17.14), 戟的柄位置几乎一样, 也用这个. 换别的武器要重算. 板斧松开接 spin_full, 戟松开接 halberd_spin",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 8,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 8, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -35, "yaw": 0, "roll": 0, "z": 0}, "rightItem": {"pitch": 20, "yaw": 70, "roll": -100, "x": -5.85, "y": 2.34, "z": -0.47}, "leftArm": {"pitch": -64, "yaw": 22, "roll": 0}, "body": {"yaw": -65, "bend": 12}},
+      {"tick": 19, "easing": "EASEINOUTSINE", "body": {"yaw": -68, "bend": 14}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "body": {"yaw": -65, "bend": 12}}
+    ]
+  }
+}

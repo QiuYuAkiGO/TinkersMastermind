@@ -6,5 +6,5 @@
       "scale": 2.0
     }
   ],
-  "tooltip_display": "always"
+  "show_in_tooltips": "always"
 }

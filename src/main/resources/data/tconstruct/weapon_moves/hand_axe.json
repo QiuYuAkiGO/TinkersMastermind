@@ -1,0 +1,8 @@
+{
+  "moves": {
+    "light": [ {"animation": "tinkersmastermind:chop_quick_strike", "raised_animation": "tinkersmastermind:chop_strike"}, {"animation": "tinkersmastermind:flick", "shield_break": "break"} ],
+    "sprint": [ {"animation": "tinkersmastermind:slash_horizontal_right", "shield_break": "moderate"}, {"animation": "tinkersmastermind:slash_horizontal_left", "shield_break": "moderate"} ],
+    "jump": [ {"animation": "tinkersmastermind:chop_quick_strike", "raised_animation": "tinkersmastermind:chop_strike", "shield_break": "high"} ],
+    "offhand": [ {"animation": "tinkersmastermind:chop_quick_strike", "raised_animation": "tinkersmastermind:chop_strike", "shield_break": "break"} ]
+  }
+}

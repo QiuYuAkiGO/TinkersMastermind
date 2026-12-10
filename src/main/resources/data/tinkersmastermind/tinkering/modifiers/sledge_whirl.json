@@ -1,0 +1,24 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:charge_attack",
+      "input": "left",
+      "sneaking": true,
+      "full_attacks": 1.5,
+      "peak_ticks": 4,
+      "decay_ticks": 20,
+      "decay_floor": 0.7,
+      "animation": "tinkersmastermind:whirl_charge",
+      "release_animation": "tinkersmastermind:spin_full",
+      "min_damage": 1.0,
+      "max_damage": 1.5,
+      "area": {
+        "reach": 3.0,
+        "around": true,
+        "knockback": 1.2
+      },
+      "recovery": 12
+    }
+  ]
+}

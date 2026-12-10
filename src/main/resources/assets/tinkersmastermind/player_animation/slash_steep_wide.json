@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "slash_steep_wide",
+  "author": "Tinkers' Mastermind",
+  "description": "加大的单侧砍 (矿脉锤、板斧): 和 slash_steep 一样从右上方头顶起手砍到身前左下, 第 3 tick 砍到底, 但挥动平面偏离竖直约 27 度 (slash_steep 约 12 度, 右侧斜砍约 37 度). 各数值取 slash_steep 到 slash_diagonal_right 之间 60% 处. rightItem roll 让武器材质面落在挥动平面上, 刀身略微拖在手后面 (和原版挥手一致). 只动持武器的手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 6,
+    "stopTick": 12,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -148, "yaw": 29, "roll": 0}, "rightItem": {"pitch": 0, "yaw": 0, "roll": -24}, "body": {"yaw": -10, "bend": -4}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -51, "yaw": -26, "roll": 0}, "rightItem": {"pitch": -23, "yaw": 0, "roll": -29}, "body": {"yaw": 11, "bend": 14}},
+      {"tick": 6, "easing": "LINEAR", "rightArm": {"pitch": -49, "yaw": -27, "roll": 0}, "rightItem": {"pitch": -23, "yaw": 0, "roll": -29}, "body": {"yaw": 12, "bend": 13}}
+    ]
+  }
+}

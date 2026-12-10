@@ -18,7 +18,10 @@ public final class FirstPersonRig {
     private static final float MODEL_SCALE = 0.9375f;
     /** 眼睛在模型原点 (脖子) 上方多高, 模型单位: 眼高 1.62 格, 脖子在 1.501 * 0.9375 格 */
     private static final float EYE_ABOVE_NECK = (1.62f - 1.501f * MODEL_SCALE) / MODEL_SCALE;
-    /** 上身弯曲的转轴在脖子下方多远 (bendy-lib, 模型单位) */
+    /**
+     * 上身弯曲 (动作里 body 的 bend) 的转轴在脖子下方多远 (模型单位), 同 playerAnimator 的 IBendHelper#rotateMatrixStack.
+     * 第三人称只有装了 bendy-lib 才会弯曲
+     */
     private static final float BEND_PIVOT = 0.375f;
     /** 握把上的转动中心, 在物品的局部坐标里 (单位: 格), 原版手持工具和匠魂大型工具相差不到半个像素 */
     private static final float GRIP_Y = 0.015f;

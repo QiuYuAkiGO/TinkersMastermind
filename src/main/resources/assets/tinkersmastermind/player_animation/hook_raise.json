@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "hook_raise",
+  "author": "Tinkers' Mastermind",
+  "description": "举镰蓄势 (短刃镰 / 镰刀长按右键): 持镰手举过头顶稍向后, 刀刃垂在脑后, 上身后仰、整个人稍向右扭, 像要把镰刀甩出去, 之后循环轻微蓄劲. 松开接 hook_throw (它第 0 tick 的姿势和这里的定格一样). 只动持镰手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 8,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 8, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -160, "yaw": 12, "roll": 6, "z": 1}, "rightItem": {"pitch": 10, "yaw": 0, "roll": 0}, "body": {"yaw": -12, "bend": -12}},
+      {"tick": 19, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -166}, "body": {"bend": -15}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -160}, "body": {"bend": -12}}
+    ]
+  }
+}

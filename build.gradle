@@ -43,6 +43,7 @@ repositories {
         url 'https://maven.kosmx.dev/'
         content {
             includeGroup "dev.kosmx.player-anim"
+            includeGroup "io.github.kosmx.bendy-lib"
         }
     }
 }
@@ -146,11 +147,20 @@ dependencies {
     modCompileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
     // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
     modLocalRuntime "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
+    // JEI 15.75 起必须有 mezz_config; 它写在 JEI 的 pom 里, 但重映射的运行时配置不会带上传递依赖, 要单独加
+    modLocalRuntime "net.mezzdev.config:mezz_config-${minecraft_version}-forge:0.7.1"
     // IBE Editor
     modLocalRuntime "curse.maven:ibe-editor-256822:4994072"
     modLocalRuntime "curse.maven:jade-324717:6106101"
     modLocalRuntime "curse.maven:selene-499980:6380635"
     modLocalRuntime "curse.maven:mmmmmmmmmmmm-225738:6237015"
+    // 测试武器动作用的匠魂附属, 只在开发环境运行, 不写入发布依赖
+    // Tinkers' Rapier 1.0.1 (迅捷剑 tinker_rapier:rapier_tic)
+    modLocalRuntime "curse.maven:tinkers-rapier-518284:6950589"
+    // Tinkers' Katanas 1.3.9 (武士刀 tinkers_katanas:katana). 不要升级: 之后的版本加了巨型手里剑
+    modLocalRuntime "curse.maven:tinkers-katanas-884944:7068304"
+    // JSON Things: 武士刀和匠魂杂物 (Tinkers' Things) 需要它. 匠魂杂物没有 maven, 把它的 jar (1.3.4) 放进 run/mods
+    modLocalRuntime "dev.gigaherz.jsonthings:JsonThings-1.20.1:0.9.13"
     modImplementation "slimeknights.tconstruct:TConstruct:1.20.1-${tcon_version}"
     modImplementation "slimeknights.mantle:Mantle:1.20.1-${mantle_version}"
     // playerAnimator 为可选依赖: 只参与编译, 不写入发布依赖; 运行时检测到它才启用派生技动作
@@ -158,26 +168,49 @@ dependencies {
     // 开发环境默认带上 playerAnimator 便于调试动作; 加 -PnoPlayerAnim 启动即可测试未安装时的情况
     if (!project.hasProperty('noPlayerAnim')) {
         modLocalRuntime "dev.kosmx.player-anim:player-animation-lib-forge:${player_anim_version}"
+        // bendy-lib: 有它 playerAnimator 才会弯曲上身 (动作里 body 的 bend), 没有时弯曲全部不生效.
+        // 也只在开发环境里带上; 加 -PnoBendyLib 启动即可看没装 bendy-lib 的玩家看到的样子
+        if (!project.hasProperty('noBendyLib')) {
+            modLocalRuntime "io.github.kosmx.bendy-lib:bendy-lib-forge:${bendy_lib_version}"
+        }
     }
 }
 
-// Uncomment the lines below if you wish to configure mixin. The mixin file should be named modid.mixins.json.
-/*
+// Mixin: 目前只有 AxeItemMixin, 它只补一个 Forge 加的方法 (名字在开发和正式环境里一样), 不需要 refmap,
+// 所以没开注解处理器 (add sourceSets.main, refmap). 以后要注入原版的方法时再加上它和 annotationProcessor.
 mixin {
-    add sourceSets.main, "${mod_id}.refmap.json"
     config "${mod_id}.mixins.json"
-}
-
-dependencies {
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 }
 
 jar {
     manifest.attributes([
-            "MixinConfigs": "${mod_id}.mixins.json"
+            "MixinConfigs": "${mod_id}.mixins.json",
+            // mods.toml 的版本现在打包时直接写成 mod_version (见下面的 processResources), 这里留着给别的工具看
+            "Implementation-Version": mod_version
     ])
 }
-*/
+
+// mods.toml 里的 ${...} 打包时换成 gradle.properties 里的值 (开发环境运行时也用处理过的资源).
+// 以前没换: Forge 把没定义的占位符读成字面的 "forge_range" 之类, 等于不限版本, 依赖的版本要求不起作用;
+// 以前的版本号读 jar 清单, 开发环境里是 0.0NONE. 网络协议版本取的就是这个版本号 (见 ModNetwork).
+// 文件按 UTF-8 读写 (不写的话按系统编码 GBK 读, 中文说明会乱码); 说明文字里有反斜杠 (换行符), 所以 escapeBackslash, 原样保留
+processResources {
+    filteringCharset = 'UTF-8'
+    var tomlProperties = [
+            mod_version      : mod_version,
+            loader_range     : loader_range,
+            forge_range      : forge_range,
+            minecraft_range  : minecraft_range,
+            jei_range        : jei_range,
+            json_things_range: json_things_range
+    ]
+    inputs.properties tomlProperties
+    filesMatching('META-INF/mods.toml') {
+        expand(tomlProperties) {
+            escapeBackslash = true
+        }
+    }
+}
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.

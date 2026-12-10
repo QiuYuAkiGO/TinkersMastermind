@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "name": "whirl_charge",
+  "author": "Tinkers' Mastermind",
+  "description": "转圈蓄力 (大锤潜行长按左键、板斧长按右键): 持武器的手平伸到右后方、武器平放拖在身后, 整个人向右扭、上身前倾压低, 像要向左抡一整圈, 之后循环轻微蓄劲. 松开接 spin_full (它第 0 tick 的姿势和这里接近). 只动持武器的手和上身, 另一只手保持原版姿势",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 8,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 8, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -70, "yaw": 85, "roll": 0, "z": 0}, "rightItem": {"pitch": 0, "yaw": 0, "roll": -88}, "body": {"yaw": -45, "bend": 10}},
+      {"tick": 19, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -66, "yaw": 90}, "body": {"yaw": -50, "bend": 12}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -70, "yaw": 85}, "body": {"yaw": -45, "bend": 10}}
+    ]
+  }
+}

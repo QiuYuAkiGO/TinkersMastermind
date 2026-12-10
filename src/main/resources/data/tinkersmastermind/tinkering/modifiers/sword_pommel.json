@@ -1,0 +1,26 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:stance",
+      "animation": "tinkersmastermind:sword_stance",
+      "keep_speed": true
+    },
+    {
+      "type": "tinkersmastermind:charge_attack",
+      "input": "stance",
+      "full_ticks": 8,
+      "require_full": true,
+      "animation": "tinkersmastermind:pommel_charge",
+      "release_animation": "tinkersmastermind:pommel_strike",
+      "min_damage": 1.0,
+      "max_damage": 1.0,
+      "shield_cooldown": 100,
+      "hit_effect": {
+        "effect": "minecraft:slowness",
+        "duration": 15,
+        "level": 5
+      }
+    }
+  ]
+}

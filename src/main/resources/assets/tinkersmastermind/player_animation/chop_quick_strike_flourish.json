@@ -12,10 +12,10 @@
     "degrees": true,
     "easeBeforeKeyframe": true,
     "moves": [
-      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "torso": {"bend": -5}},
-      {"tick": 5, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "torso": {"bend": 18}},
-      {"tick": 7, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -40}, "torso": {"bend": 14}},
-      {"tick": 16, "easing": "LINEAR", "rightArm": {"pitch": -40}, "torso": {"bend": 12}}
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -150, "yaw": 0, "roll": 9}, "body": {"bend": -5}},
+      {"tick": 5, "easing": "EASEINQUAD", "rightArm": {"pitch": -25, "roll": 0}, "body": {"bend": 18}},
+      {"tick": 7, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -40}, "body": {"bend": 14}},
+      {"tick": 16, "easing": "LINEAR", "rightArm": {"pitch": -40}, "body": {"bend": 12}}
     ]
   }
 }

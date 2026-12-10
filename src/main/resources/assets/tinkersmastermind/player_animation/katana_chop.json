@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "name": "katana_chop",
+  "author": "Tinkers' Mastermind",
+  "description": "武士刀双手竖劈 (纵剑气, 接 katana_raise): 从头顶举刀加速劈到身前, 刀身放平指向正前方, 两臂前伸、两手在胸前, 上身前压, 停顿后恢复. 起始姿势就是举刀的姿势, 劈到底的姿势同劈刀的 cleaver_chop; 中途左手离柄不超过约 3.6px (劈刀约 3.4px)",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 8,
+    "stopTick": 15,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -155, "yaw": -15, "roll": 5, "z": 0}, "rightItem": {"pitch": -12.1, "yaw": -6.7, "roll": -2.4, "x": -0.08, "y": -0.89, "z": 0.36}, "leftArm": {"pitch": -103, "yaw": 64, "roll": 0, "z": 0}, "body": {"yaw": 0, "bend": -6}, "leftLeg": {"pitch": -22}, "rightLeg": {"pitch": 12}},
+      {"tick": 3, "easing": "EASEINQUAD", "rightArm": {"pitch": -60, "yaw": -30, "roll": 0}, "rightItem": {"pitch": -21.8, "yaw": -29.1, "roll": -25.5, "x": -0.57, "y": -0.63, "z": 0.44}, "leftArm": {"pitch": -18, "yaw": 0, "roll": 56}, "body": {"bend": 20}},
+      {"tick": 3, "easing": "EASEOUTQUAD", "leftLeg": {"pitch": -20}, "rightLeg": {"pitch": 10}},
+      {"tick": 8, "easing": "LINEAR", "body": {"bend": 18}, "leftLeg": {"pitch": -20}, "rightLeg": {"pitch": 10}}
+    ]
+  }
+}

@@ -3,7 +3,14 @@ package net.qiuyu.tinkersmastermind.register;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.qiuyu.tinkersmastermind.TinkersMastermind;
+import net.qiuyu.tinkersmastermind.combat.BackstepModule;
+import net.qiuyu.tinkersmastermind.combat.ChargeAttackModule;
+import net.qiuyu.tinkersmastermind.combat.ComboBranchModule;
+import net.qiuyu.tinkersmastermind.combat.GuardModule;
+import net.qiuyu.tinkersmastermind.combat.QiEnergyModule;
+import net.qiuyu.tinkersmastermind.combat.StanceModule;
 import net.qiuyu.tinkersmastermind.tinkering.modifier.DumbModifier;
+import net.qiuyu.tinkersmastermind.tinkering.modifier.SwingDebugModifier;
 import net.qiuyu.tinkersmastermind.tinkering.modifier.defense.*;
 import net.qiuyu.tinkersmastermind.tinkering.modifier.melee.*;
 import net.qiuyu.tinkersmastermind.tinkering.modifier.ranged.BigSmashingModule;
@@ -24,6 +31,12 @@ public class ModModifiers {
     public static void initModules() {
         ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "big_smashing"), BigSmashingModule.LOADER);
         ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "smash"), SmashModule.LOADER);
+        ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "charge_attack"), ChargeAttackModule.LOADER);
+        ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "combo_branch"), ComboBranchModule.LOADER);
+        ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "backstep"), BackstepModule.LOADER);
+        ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "stance"), StanceModule.LOADER);
+        ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "guard"), GuardModule.LOADER);
+        ModifierModule.LOADER.register(new ResourceLocation(TinkersMastermind.MOD_ID, "qi_energy"), QiEnergyModule.LOADER);
     }
     public static final StaticModifier<RottenModifier> Rotten = MODIFIERS.register("rotten", RottenModifier::new);
     public static final StaticModifier<HungryModifier> Hungry = MODIFIERS.register("hungry", HungryModifier::new);
@@ -42,4 +55,6 @@ public class ModModifiers {
     public static final StaticModifier<Modifier> Stickin = MODIFIERS.register("stickin",StickinModifier::new);
     public static final StaticModifier<Modifier> LeapSlash = MODIFIERS.register("leap_slash",LeapSlashModifier::new);
     public static final StaticModifier<DumbModifier> Dumb = MODIFIERS.register("dumb", DumbModifier::new);
+    /** 出招调试, 只能用命令添加, 见 {@link SwingDebugModifier} */
+    public static final StaticModifier<SwingDebugModifier> SwingDebug = MODIFIERS.register("swing_debug", SwingDebugModifier::new);
 }

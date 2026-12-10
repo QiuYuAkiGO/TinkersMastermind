@@ -1,0 +1,9 @@
+{
+  "offhand_dual_wield": true,
+  "moves": {
+    "light": [ {"animation": "tinkersmastermind:slash_diagonal_right"}, {"animation": "tinkersmastermind:thrust"}, {"animation": "tinkersmastermind:slash_diagonal_left"}, {"animation": "tinkersmastermind:thrust"} ],
+    "sprint": [ {"animation": "tinkersmastermind:push", "shield_break": "break", "stagger": 40} ],
+    "jump": [ {"animation": "tinkersmastermind:chop_quick_strike", "raised_animation": "tinkersmastermind:chop_strike", "shield_break": "minimal"} ],
+    "offhand": [ {"animation": "tinkersmastermind:dual_thrust", "dual_strike": true, "damage": 0.6}, {"animation": "tinkersmastermind:dual_spin", "dual_strike": true, "damage": 0.6} ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:backstep",
+      "input": "use",
+      "distance": 1.0,
+      "lift": 0.2,
+      "charges": 5,
+      "cooldown": 60,
+      "interval": 4
+    }
+  ]
+}

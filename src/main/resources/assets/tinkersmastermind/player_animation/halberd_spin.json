@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "name": "halberd_spin",
+  "author": "Tinkers' Mastermind",
+  "description": "戟的蓄力回旋斩 (戟长按右键松手): 双手握戟转一圈. 两只手都握在戟的尾段: 左手在柄尾 (往上 1.5px), 右手挨着左手 (往上 5.5px, 在缠柄下面), 戟露在手外面的部分最长, 戟柄横着伸向右边, 戟刃平放、刃口朝前 (向左转时刃在前). 第 0 tick 身体右扭、两手在肚子前、戟头略拖在右后; 第 2 tick 两手抬到胸前往前伸, 戟柄指向正右; 然后整个人向左转一圈 (第 2 到 10 tick, 两头慢中间快, 由代码完成, 见 PlayerAnimatorCompat.SPINS), 转的时候戟柄慢慢转到右前方、戟头略抬; 第 11 tick 身体顺势左扭收住, 停顿后恢复. 手臂没有肘, 两只手离肩膀的距离固定, 两手握在尾段、抬到胸前往前伸时戟头伸得最远 (离身体中轴 28~32px). 位置按戟的大号模型算的 (笔记 17.42 / 17.43), 换别的武器要重算. 第一人称不显示 (同 spin_full)",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 12,
+    "stopTick": 18,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -15.9, "yaw": -14.0, "roll": -27.5}, "rightItem": {"pitch": 90.5, "yaw": 59.9, "roll": -33.8, "x": 1.53, "y": -0.94, "z": 1.04}, "leftArm": {"pitch": -24.1, "yaw": 13.0, "roll": 19.2}, "body": {"yaw": -35, "bend": 4}},
+      {"tick": 2, "easing": "EASEOUTQUAD", "rightArm": {"pitch": -52.4, "yaw": -21.9, "roll": -16.3}, "rightItem": {"pitch": 43.5, "yaw": 34.4, "roll": -69.3, "x": 1.73, "y": -0.17, "z": 1.12}, "leftArm": {"pitch": -52.4, "yaw": 21.9, "roll": 16.3}, "body": {"yaw": -20, "bend": 5}},
+      {"tick": 9, "easing": "LINEAR", "rightArm": {"pitch": -56.6, "yaw": -17.0, "roll": -9.2}, "rightItem": {"pitch": 21.2, "yaw": 36.2, "roll": -73.1, "x": 1.99, "y": 0.19, "z": 0.54}, "leftArm": {"pitch": -45.3, "yaw": 26.6, "roll": 25.8}, "body": {"yaw": 0, "bend": 6}},
+      {"tick": 11, "easing": "EASEINQUAD", "rightArm": {"pitch": -57.7, "yaw": -15.6, "roll": -7.3}, "rightItem": {"pitch": 12.2, "yaw": 39.4, "roll": -69.5, "x": 1.99, "y": 0.51, "z": 0.27}, "leftArm": {"pitch": -39.1, "yaw": 27.5, "roll": 31.2}, "body": {"yaw": 45, "bend": 8}},
+      {"tick": 12, "easing": "LINEAR", "rightArm": {"pitch": -57.9, "yaw": -15.6, "roll": -7.3}, "rightItem": {"pitch": 11.9, "yaw": 39.5, "roll": -68.4, "x": 1.98, "y": 0.55, "z": 0.26}, "leftArm": {"pitch": -38.7, "yaw": 27.5, "roll": 31.6}, "body": {"yaw": 47, "bend": 8}}
+    ]
+  }
+}

@@ -6,15 +6,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.qiuyu.tinkersmastermind.TinkersMastermind;
+import net.qiuyu.tinkersmastermind.combat.AreaTargets;
 import net.qiuyu.tinkersmastermind.compat.SkillAnimations;
 import slimeknights.mantle.data.loadable.primitive.FloatLoadable;
 import slimeknights.mantle.data.loadable.record.RecordLoadable;
@@ -174,36 +172,7 @@ public record SmashModule(LevelingValue forceMultiplier, float drawtimeMultiplie
 
   /** 找出面前扇形范围内, 与玩家之间没有方块阻挡的敌人 */
   private List<LivingEntity> findTargets(Player player) {
-    // 只取水平朝向, 低头砸地时范围依然贴着地面展开
-    Vec3 look = player.getLookAngle();
-    Vec3 forward = new Vec3(look.x, 0, look.z);
-    forward = forward.lengthSqr() > 1.0E-4 ? forward.normalize() : Vec3.directionFromRotation(0, player.getYRot());
-    double minDot = Math.cos(Math.toRadians(angle));
-    Vec3 origin = player.position();
-    AABB area = player.getBoundingBox().inflate(range, range / 2, range);
-    Vec3 facing = forward;
-    return player.level().getEntitiesOfClass(LivingEntity.class, area, entity -> {
-      if (entity == player || !entity.isAlive() || player.isAlliedTo(entity) || !target.matches(entity)) {
-        return false;
-      }
-      // 不打盔甲架标记, 自己的宠物, 以及不允许攻击的玩家
-      if (entity instanceof ArmorStand stand && stand.isMarker()
-          || entity instanceof TamableAnimal pet && pet.isOwnedBy(player)
-          || entity instanceof Player other && !player.canHarmPlayer(other)) {
-        return false;
-      }
-      Vec3 offset = entity.position().subtract(origin);
-      Vec3 flat = new Vec3(offset.x, 0, offset.z);
-      double reach = range + entity.getBbWidth() / 2;
-      if (flat.lengthSqr() > reach * reach) {
-        return false;
-      }
-      // 贴身的目标不论方向都会被砸到
-      if (flat.lengthSqr() > 1 && flat.normalize().dot(facing) < minDot) {
-        return false;
-      }
-      return player.hasLineOfSight(entity);
-    });
+    return AreaTargets.find(player, range, angle, target::matches);
   }
 
   /** 以锤击状态攻击目标, 伤害按冷却缩放并乘以伤害倍率 */

@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "name": "pommel_charge",
+  "author": "Tinkers' Mastermind",
+  "description": "剑柄敲头蓄力 (架势中长按左键): 第 0 tick 是 sword_stance 的定格, 5 tick 内把剑翻过来改握剑刃中段 (rightItem pitch 从 -20 转到 180, 再用 x/y/z 把剑刃第 9/16 处移到手心, 数值用 武器朝向计算.py 的变换链算出), 同时举过头顶, 剑柄朝后像举起的锤头, 上身后仰, 之后循环轻微蓄劲. 松开接 pommel_strike. 只动持剑手和上身",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 30,
+    "stopTick": 31,
+    "isLoop": true,
+    "returnTick": 6,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "LINEAR", "rightArm": {"pitch": -40, "yaw": -15, "roll": 0}, "rightItem": {"pitch": -20, "yaw": 0, "roll": 0, "x": 0, "y": 0, "z": 0}, "body": {"bend": 5}},
+      {"tick": 6, "easing": "EASEINOUTQUAD", "rightArm": {"pitch": -165, "yaw": 0, "roll": 8}, "rightItem": {"pitch": 180, "yaw": 0, "roll": 0, "x": 0, "y": 2.19, "z": -0.94}, "body": {"bend": -15}},
+      {"tick": 18, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -170}, "body": {"bend": -18}},
+      {"tick": 30, "easing": "EASEINOUTSINE", "rightArm": {"pitch": -165}, "body": {"bend": -15}}
+    ]
+  }
+}

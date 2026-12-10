@@ -1,0 +1,15 @@
+{
+  "level_display": "tconstruct:single_level",
+  "modules": [
+    {
+      "type": "tinkersmastermind:combo_branch",
+      "after": "light",
+      "input": "sprint",
+      "move": {
+        "animation": "tinkersmastermind:thrust",
+        "damage": 1.0,
+        "shield_break": "low"
+      }
+    }
+  ]
+}

@@ -12,16 +12,17 @@ import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.qiuyu.tinkersmastermind.TinkersMastermind;
+import net.qiuyu.tinkersmastermind.combat.WeaponMoves;
 import net.qiuyu.tinkersmastermind.compat.PlayerAnimatorCompat;
 import net.qiuyu.tinkersmastermind.compat.SkillAnimations;
-import net.qiuyu.tinkersmastermind.compat.WeaponAttacks;
 import org.joml.Matrix4f;
 
 /**
  * 武器动作的第一人称显示, 需要 playerAnimator.
  * <p>
  * 播放武器动作 (攻击、下落举刀、跳斩举刀) 时接管持武器那只手的第一人称渲染: 武器放在第三人称模型里实际所在的位置,
- * 从眼睛看过去, 挥动方向、刀身角度、握把都和第三人称一致. 动作淡入淡出时和原版持握平滑过渡, 另一只手保持原版.
+ * 从眼睛看过去, 挥动方向、刀身角度、握把都和第三人称一致. 动作淡入淡出时和原版持握平滑过渡, 另一只手保持原版;
+ * 两只手都在动的动作 (双持同时打) 连副手的物品也接管.
  * 几何换算见 {@link FirstPersonRig}.
  */
 @Mod.EventBusSubscriber(modid = TinkersMastermind.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -30,17 +31,18 @@ public final class WeaponFirstPersonRenderer {
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
-        // 攻击用的是主手的武器
-        if (event.getHand() != InteractionHand.MAIN_HAND || !SkillAnimations.isAvailable()) {
+        if (!SkillAnimations.isAvailable()) {
             return;
         }
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         ItemStack stack = event.getItemStack();
-        if (player == null || stack.isEmpty() || WeaponAttacks.get(stack) == null) {
+        // 招式按主手的武器查; 副手只在两只手都在动的动作里接管
+        boolean offhand = event.getHand() == InteractionHand.OFF_HAND;
+        if (player == null || stack.isEmpty() || WeaponMoves.get(true, player.getMainHandItem()) == null) {
             return;
         }
-        FirstPersonRig.Pose pose = PlayerAnimatorCompat.firstPersonPose(player, event.getPartialTick());
+        FirstPersonRig.Pose pose = PlayerAnimatorCompat.firstPersonPose(player, event.getPartialTick(), offhand);
         if (pose == null) {
             return;
         }
